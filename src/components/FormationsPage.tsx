@@ -13,12 +13,12 @@ export const FormationsPage: React.FC = () => {
 
   return (
     <div className="min-h-[75vh]">
-      <section className="bg-[#051029] text-white py-10 px-4 sm:px-6">
+      <section className="bg-[#051029] text-white py-7 sm:py-10 px-4 sm:px-6">
         <div className="max-w-[1200px] mx-auto">
-          <h1 className="font-display font-bold text-[28px] sm:text-[34px] tracking-tight">
+          <h1 className="font-display font-bold text-[23px] sm:text-[34px] tracking-tight">
             Formations &amp; Masterclasses
           </h1>
-          <p className="mt-2 text-[15px] text-slate-300 max-w-2xl">
+          <p className="mt-1.5 sm:mt-2 text-[13.5px] sm:text-[15px] text-slate-300 max-w-2xl">
             Montez en compétences avec les meilleurs praticiens du continent : design, vidéo, code mobile et acquisition digitale.
           </p>
         </div>
@@ -39,23 +39,23 @@ export const FormationsPage: React.FC = () => {
               >
                 <div>
                   <div
-                    className="p-6 text-white relative overflow-hidden"
+                    className="p-4 sm:p-6 text-white relative overflow-hidden"
                     style={{
                       background: `linear-gradient(135deg, ${course.accentFrom}, ${course.accentTo})`,
                     }}
                   >
-                    <div className="text-[12px] font-medium text-white/85">
+                    <div className="text-[11.5px] sm:text-[12px] font-medium text-white/85">
                       {course.category} · {course.level}
                     </div>
-                    <h2 className="mt-2 font-display font-bold text-[20px] leading-snug">
+                    <h2 className="mt-1.5 sm:mt-2 font-display font-bold text-[17.5px] sm:text-[20px] leading-snug">
                       {course.title}
                     </h2>
-                    <p className="mt-2 text-[13px] text-white/85">
+                    <p className="mt-1.5 sm:mt-2 text-[12.5px] sm:text-[13px] text-white/85">
                       Par {course.instructor} — {course.instructorRole}
                     </p>
                   </div>
 
-                  <div className="p-6">
+                  <div className="p-4 sm:p-6">
                     <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-[13px] text-slate-600 tabular-nums">
                       <span className="inline-flex items-center gap-1.5">
                         <Clock className="w-4 h-4 text-slate-400" />

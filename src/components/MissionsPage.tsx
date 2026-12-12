@@ -96,13 +96,13 @@ export const MissionsPage: React.FC<MissionsPageProps> = ({
 
   return (
     <div className="min-h-[75vh]">
-      <section className="bg-[#051029] text-white py-10 px-4 sm:px-6">
-        <div className="max-w-[1200px] mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+      <section className="bg-[#051029] text-white py-7 sm:py-10 px-4 sm:px-6">
+        <div className="max-w-[1200px] mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-4 sm:gap-5">
           <div>
-            <h1 className="font-display font-bold text-[28px] sm:text-[34px] tracking-tight">
+            <h1 className="font-display font-bold text-[23px] sm:text-[34px] tracking-tight">
               Trouver une mission
             </h1>
-            <p className="mt-2 text-[15px] text-slate-300 max-w-2xl">
+            <p className="mt-1.5 sm:mt-2 text-[13.5px] sm:text-[15px] text-slate-300 max-w-2xl">
               Postulez aux briefs publiés par des entreprises et startups africaines, avec paiements protégés en FCFA.
             </p>
           </div>
@@ -111,7 +111,7 @@ export const MissionsPage: React.FC<MissionsPageProps> = ({
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.97 }}
             onClick={() => setPublishOpen(true)}
-            className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#FF7A00] hover:bg-[#E86B00] text-white font-semibold text-[14.5px] shadow-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 sm:py-3 rounded-xl bg-[#FF7A00] hover:bg-[#E86B00] text-white font-semibold text-[14px] sm:text-[14.5px] shadow-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
           >
             <Plus className="w-4.5 h-4.5" />
             <span>Publier une mission</span>
@@ -173,7 +173,7 @@ export const MissionsPage: React.FC<MissionsPageProps> = ({
                 layout
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-[0_2px_10px_rgba(11,23,54,0.03)] hover:shadow-md transition-shadow"
+                className="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-[0_2px_10px_rgba(11,23,54,0.03)] hover:shadow-md transition-shadow"
               >
                 <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-5">
                   <div className="flex-1 min-w-0">
@@ -190,15 +190,15 @@ export const MissionsPage: React.FC<MissionsPageProps> = ({
                       <span>{mission.postedAt}</span>
                     </div>
 
-                    <h2 className="mt-2 font-display font-bold text-[19px] text-[#0B1736]">
+                    <h2 className="mt-2 font-display font-bold text-[17px] sm:text-[19px] text-[#0B1736]">
                       {mission.title}
                     </h2>
 
-                    <p className="mt-1 text-[13.5px] font-medium text-slate-600">
+                    <p className="mt-1 text-[13px] sm:text-[13.5px] font-medium text-slate-600">
                       {mission.company}
                     </p>
 
-                    <p className="mt-3 text-[14px] text-slate-600 leading-relaxed max-w-3xl">
+                    <p className="mt-2.5 sm:mt-3 text-[13px] sm:text-[14px] text-slate-600 leading-relaxed max-w-3xl">
                       {mission.description}
                     </p>
 

@@ -12,12 +12,12 @@ export const TarifsPage: React.FC<TarifsPageProps> = ({ onSelectPlan }) => {
 
   return (
     <div className="min-h-[75vh]">
-      <section className="bg-[#051029] text-white py-11 px-4 sm:px-6 text-center">
+      <section className="bg-[#051029] text-white py-8 sm:py-11 px-4 sm:px-6 text-center">
         <div className="max-w-[900px] mx-auto">
-          <h1 className="font-display font-bold text-[28px] sm:text-[36px] tracking-tight">
+          <h1 className="font-display font-bold text-[23px] sm:text-[36px] tracking-tight">
             Des tarifs transparents, adaptés au marché africain
           </h1>
-          <p className="mt-2.5 text-[15px] text-slate-300 max-w-xl mx-auto">
+          <p className="mt-2 text-[13.5px] sm:text-[15px] text-slate-300 max-w-xl mx-auto">
             Démarrez gratuitement et évoluez à votre rythme. Paiements acceptés par Wave, Orange Money, MTN MoMo et carte bancaire.
           </p>
 
@@ -65,7 +65,7 @@ export const TarifsPage: React.FC<TarifsPageProps> = ({ onSelectPlan }) => {
                 animate={{ opacity: 1, y: 0 }}
                 whileHover={{ y: -5 }}
                 transition={{ type: 'spring', stiffness: 300, damping: 24, delay: idx * 0.06 }}
-                className={`rounded-2xl p-6 sm:p-7 flex flex-col justify-between ${
+                className={`rounded-2xl p-5 sm:p-7 flex flex-col justify-between ${
                   tier.highlight
                     ? 'bg-[#071535] text-white border-2 border-[#FF7A00] shadow-[0_18px_38px_rgba(7,21,53,0.2)]'
                     : 'bg-white text-[#0B1736] border border-slate-200 shadow-sm'

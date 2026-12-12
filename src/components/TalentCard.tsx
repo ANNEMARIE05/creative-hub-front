@@ -24,15 +24,15 @@ export const TalentCard: React.FC<TalentCardProps> = ({
     <TiltCard
       maxTilt={6}
       glareColor="rgba(29, 99, 255, 0.14)"
-      className="bg-white rounded-2xl border border-slate-200/85 p-5 card-depth hover:border-[#1D63FF]/45 transition-colors flex flex-col justify-between h-full"
+      className="bg-white rounded-2xl border border-slate-200/85 p-4 sm:p-5 card-depth hover:border-[#1D63FF]/45 transition-colors flex flex-col justify-between h-full w-full"
     >
       <div>
-        <div className="flex items-start gap-4">
+        <div className="flex items-start gap-3 sm:gap-4">
           {/* Larger high-impact portrait */}
           <button
             type="button"
             onClick={() => onSelectTalent(talent)}
-            className="relative w-[90px] h-[106px] rounded-xl overflow-hidden bg-slate-100 shrink-0 cursor-pointer shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D63FF]"
+            className="relative w-[74px] h-[88px] sm:w-[90px] sm:h-[106px] rounded-xl overflow-hidden bg-slate-100 shrink-0 cursor-pointer shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D63FF]"
             aria-label={`Ouvrir le profil de ${talent.name}`}
           >
             <img
@@ -50,7 +50,7 @@ export const TalentCard: React.FC<TalentCardProps> = ({
                 <button
                   type="button"
                   onClick={() => onSelectTalent(talent)}
-                  className="font-display font-bold text-[17px] text-[#0B1736] hover:text-[#1D63FF] transition-colors truncate cursor-pointer text-left"
+                  className="font-display font-bold text-[15.5px] sm:text-[17px] text-[#0B1736] hover:text-[#1D63FF] transition-colors truncate cursor-pointer text-left"
                 >
                   {talent.name}
                 </button>
@@ -101,19 +101,19 @@ export const TalentCard: React.FC<TalentCardProps> = ({
               </motion.button>
             </div>
 
-            <p className="text-[13.5px] font-semibold text-[#1D63FF] truncate mt-0.5">
+            <p className="text-[12.5px] sm:text-[13.5px] font-semibold text-[#1D63FF] truncate mt-0.5">
               {talent.role}
             </p>
 
-            <div className="flex items-center gap-1.5 mt-2 text-[12.5px] text-slate-500 min-w-0">
+            <div className="flex items-center gap-1.5 mt-1.5 sm:mt-2 text-[12px] sm:text-[12.5px] text-slate-500 min-w-0">
               <CountryFlag code={talent.countryCode} size="xs" />
               <span className="truncate">
                 {talent.city}, {talent.country}
               </span>
             </div>
 
-            <div className="flex items-center gap-1.5 mt-2 text-[13px] tabular-nums">
-              <Star className="w-4 h-4 fill-amber-400 text-amber-400 shrink-0" />
+            <div className="flex items-center gap-1.5 mt-1.5 sm:mt-2 text-[12.5px] sm:text-[13px] tabular-nums">
+              <Star className="w-3.5 h-3.5 sm:w-4 sm:h-4 fill-amber-400 text-amber-400 shrink-0" />
               <span className="font-bold text-[#0B1736]">{talent.rating.toFixed(1)}</span>
               <span className="text-slate-400">({talent.reviewsCount} avis)</span>
             </div>
@@ -121,16 +121,16 @@ export const TalentCard: React.FC<TalentCardProps> = ({
         </div>
 
         {/* Clean inline skills preview */}
-        <p className="mt-3.5 text-[12px] text-slate-500 truncate">
+        <p className="mt-3 sm:mt-3.5 text-[11.5px] sm:text-[12px] text-slate-500 truncate">
           {talent.skills.slice(0, 3).join(' · ')}
         </p>
       </div>
 
       <div>
         {showPrice && (
-          <div className="mt-3.5 pt-3 border-t border-slate-100 flex items-center justify-between text-[12.5px]">
-            <span className="text-slate-500">{talent.responseTime}</span>
-            <span className="font-display font-bold text-[14px] text-[#0B1736] tabular-nums">
+          <div className="mt-3 sm:mt-3.5 pt-2.5 sm:pt-3 border-t border-slate-100 flex items-center justify-between gap-2 text-[12px] sm:text-[12.5px]">
+            <span className="text-slate-500 truncate">{talent.responseTime}</span>
+            <span className="font-display font-bold text-[13.5px] sm:text-[14px] text-[#0B1736] tabular-nums whitespace-nowrap shrink-0">
               Dès {formatFcfa(talent.startingPrice)}
             </span>
           </div>
@@ -141,7 +141,7 @@ export const TalentCard: React.FC<TalentCardProps> = ({
           whileHover={{ scale: 1.015 }}
           whileTap={{ scale: 0.97 }}
           onClick={() => onSelectTalent(talent)}
-          className="mt-4 w-full py-2.5 px-4 rounded-xl border border-[#B9D1FF] bg-[#F4F8FF] hover:bg-[#1D63FF] text-[#1D63FF] hover:text-white hover:border-[#1D63FF] text-[13.5px] font-semibold inline-flex items-center justify-center gap-1.5 shadow-xs transition-colors cursor-pointer whitespace-nowrap"
+          className="mt-3.5 sm:mt-4 w-full py-2.5 px-4 rounded-xl border border-[#B9D1FF] bg-[#F4F8FF] hover:bg-[#1D63FF] text-[#1D63FF] hover:text-white hover:border-[#1D63FF] text-[13px] sm:text-[13.5px] font-semibold inline-flex items-center justify-center gap-1.5 shadow-xs transition-colors cursor-pointer whitespace-nowrap"
         >
           <span>Voir le profil</span>
           <ArrowUpRight className="w-4 h-4" />

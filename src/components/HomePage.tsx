@@ -204,6 +204,7 @@ export const HomePage: React.FC<HomePageProps> = ({
   const [spotlightPaused, setSpotlightPaused] = useState(false);
   const [howTab, setHowTab] = useState<'entreprise' | 'creatif'>('entreprise');
   const [activeStepIdx, setActiveStepIdx] = useState<number>(0);
+  const [activeCarouselIdx, setActiveCarouselIdx] = useState(0);
   const carouselRef = useRef<HTMLDivElement>(null);
 
   // Interactive 3D Hero Parallax tracking cursor smoothly
@@ -261,11 +262,24 @@ export const HomePage: React.FC<HomePageProps> = ({
 
   const scrollCarousel = (direction: 'left' | 'right') => {
     if (!carouselRef.current) return;
-    const scrollAmount = Math.max(280, carouselRef.current.clientWidth * 0.72);
+    const isMobile = window.innerWidth < 640;
+    const scrollAmount = isMobile
+      ? carouselRef.current.clientWidth + 12
+      : Math.max(280, carouselRef.current.clientWidth * 0.72);
     carouselRef.current.scrollBy({
       left: direction === 'left' ? -scrollAmount : scrollAmount,
       behavior: 'smooth',
     });
+  };
+
+  const handleCarouselScroll = () => {
+    if (!carouselRef.current) return;
+    const el = carouselRef.current;
+    const step = el.clientWidth + 12;
+    if (step > 0) {
+      const idx = Math.round(el.scrollLeft / step);
+      setActiveCarouselIdx(Math.max(0, Math.min(TALENTS.length - 1, idx)));
+    }
   };
 
   return (
@@ -308,7 +322,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-                className="font-display font-extrabold text-[clamp(1.85rem,6.8vw,3.45rem)] leading-[1.1] tracking-tight text-white [text-wrap:balance]"
+                className="font-display font-extrabold text-[26px] sm:text-[clamp(2.2rem,4.2vw,3.45rem)] leading-[1.12] tracking-tight text-white [text-wrap:balance]"
               >
                 Le plus grand réseau des{' '}
                 <span className="text-[#FF7A00]">talents créatifs</span>{' '}
@@ -319,7 +333,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.45, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
-                className="mt-4 sm:mt-5 text-[14.5px] sm:text-[16.5px] text-slate-300 leading-relaxed max-w-[500px]"
+                className="mt-3.5 sm:mt-5 text-[13.5px] sm:text-[16.5px] text-slate-300 leading-relaxed max-w-[500px]"
               >
                 Recrutez les meilleurs graphistes, community managers, développeurs, vidéastes et experts du digital, ou développez votre activité en trouvant de nouveaux clients.
               </motion.p>
@@ -330,11 +344,11 @@ export const HomePage: React.FC<HomePageProps> = ({
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.45, delay: 0.16, ease: [0.16, 1, 0.3, 1] }}
                 onSubmit={handleSearchSubmit}
-                className="relative mt-6 sm:mt-7 max-w-[490px]"
+                className="relative mt-5 sm:mt-7 w-full sm:max-w-[490px]"
               >
                 <div className="relative z-30">
                   <div className="relative flex items-center bg-white rounded-xl shadow-[0_12px_30px_rgba(0,0,0,0.28)] focus-within:ring-2 focus-within:ring-[#FF7A00] transition-shadow p-1">
-                    <Search className="w-5 h-5 text-slate-400 ml-3 shrink-0" />
+                    <Search className="w-4.5 h-4.5 sm:w-5 sm:h-5 text-slate-400 ml-2.5 sm:ml-3 shrink-0" />
                     <input
                       type="text"
                       value={searchQuery}
@@ -343,13 +357,13 @@ export const HomePage: React.FC<HomePageProps> = ({
                       onChange={(e) => setSearchQuery(e.target.value)}
                       placeholder="Quel talent recherchez-vous ?"
                       aria-label="Quel talent recherchez-vous ?"
-                      className="w-full py-2.5 sm:py-3 pl-2.5 pr-2 text-[14.5px] sm:text-[15px] text-[#0B1736] placeholder:text-slate-400 bg-transparent focus:outline-none rounded-xl min-w-0"
+                      className="w-full py-2 sm:py-3 pl-2 sm:pl-2.5 pr-2 text-[14px] sm:text-[15px] text-[#0B1736] placeholder:text-slate-400 bg-transparent focus:outline-none rounded-xl min-w-0"
                     />
                     <motion.button
                       type="submit"
                       whileTap={{ scale: 0.94 }}
                       aria-label="Rechercher"
-                      className="sm:hidden px-3.5 py-2.5 rounded-lg bg-[#051029] text-white text-[13px] font-semibold shrink-0 cursor-pointer"
+                      className="sm:hidden px-3 py-2 rounded-lg bg-[#051029] text-white text-[12.5px] font-semibold shrink-0 cursor-pointer"
                     >
                       OK
                     </motion.button>
@@ -405,12 +419,12 @@ export const HomePage: React.FC<HomePageProps> = ({
                 </div>
 
                 {/* Primary & Secondary CTAs */}
-                <div className="mt-4 grid grid-cols-1 xs:grid-cols-2 sm:flex sm:flex-wrap items-center gap-2.5 sm:gap-3.5">
+                <div className="mt-3.5 sm:mt-4 grid grid-cols-1 xs:grid-cols-2 sm:flex sm:flex-wrap items-center gap-2.5 sm:gap-3.5">
                   <motion.button
                     type="submit"
                     whileHover={{ scale: 1.03, y: -1 }}
                     whileTap={{ scale: 0.96 }}
-                    className="group w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-3.5 rounded-xl bg-[#FF7A00] hover:bg-[#E86B00] text-white font-semibold text-[14.5px] sm:text-[15px] shadow-[0_10px_24px_rgba(255,122,0,0.34)] transition-colors whitespace-nowrap cursor-pointer"
+                    className="group w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-3 sm:py-3.5 rounded-xl bg-[#FF7A00] hover:bg-[#E86B00] text-white font-semibold text-[14px] sm:text-[15px] shadow-[0_10px_24px_rgba(255,122,0,0.34)] transition-colors whitespace-nowrap cursor-pointer"
                   >
                     <span>Trouver un talent</span>
                     <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
@@ -421,7 +435,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                     whileHover={{ scale: 1.03, y: -1 }}
                     whileTap={{ scale: 0.96 }}
                     onClick={() => onOpenAuth('signup', 'creatif')}
-                    className="group w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-3.5 rounded-xl bg-[#1D63FF] hover:bg-[#1351DF] text-white font-semibold text-[14.5px] sm:text-[15px] shadow-[0_10px_24px_rgba(29,99,255,0.34)] transition-colors whitespace-nowrap cursor-pointer"
+                    className="group w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-3 sm:py-3.5 rounded-xl bg-[#1D63FF] hover:bg-[#1351DF] text-white font-semibold text-[14px] sm:text-[15px] shadow-[0_10px_24px_rgba(29,99,255,0.34)] transition-colors whitespace-nowrap cursor-pointer"
                   >
                     <span>Je suis un créatif</span>
                     <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
@@ -597,7 +611,7 @@ export const HomePage: React.FC<HomePageProps> = ({
       {/* ================================================================= */}
       {/* 2. EXPLOREZ LES MÉTIERS LES PLUS RECHERCHÉS (Larger 3D Cards)     */}
       {/* ================================================================= */}
-      <section className="max-w-[1200px] mx-auto px-4 sm:px-6 pt-14 pb-10">
+      <section className="max-w-[1200px] mx-auto px-4 sm:px-6 pt-10 sm:pt-14 pb-8 sm:pb-10">
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -605,10 +619,10 @@ export const HomePage: React.FC<HomePageProps> = ({
           transition={{ duration: 0.4 }}
           className="text-center"
         >
-          <h2 className="font-display font-bold text-[26px] sm:text-[31px] text-[#0B1736] tracking-tight">
+          <h2 className="font-display font-bold text-[21px] sm:text-[31px] text-[#0B1736] tracking-tight">
             Explorez les métiers les plus recherchés
           </h2>
-          <p className="mt-2 text-[15px] text-slate-500">
+          <p className="mt-1.5 sm:mt-2 text-[13px] sm:text-[15px] text-slate-500">
             Des spécialistes vérifiés et immédiatement disponibles dans toute l&apos;Afrique francophone.
           </p>
         </motion.div>
@@ -747,10 +761,11 @@ export const HomePage: React.FC<HomePageProps> = ({
             <ChevronLeft className="w-5 h-5" />
           </motion.button>
 
-          {/* Horizontal Touch-Friendly Carousel with Roomy Elevated Cards */}
+          {/* Horizontal Touch-Friendly Carousel — Full-Width Cards on Mobile */}
           <div
             ref={carouselRef}
-            className="flex gap-4 sm:gap-5 overflow-x-auto no-scrollbar snap-x snap-mandatory py-4 -my-4 px-1"
+            onScroll={handleCarouselScroll}
+            className="flex gap-3 sm:gap-5 overflow-x-auto no-scrollbar snap-x snap-mandatory py-3 -my-3 sm:px-1"
           >
             {TALENTS.map((talent, idx) => (
               <motion.div
@@ -759,7 +774,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.15 }}
                 transition={{ type: 'spring', stiffness: 280, damping: 24, delay: Math.min(idx * 0.06, 0.3) }}
-                className="snap-start shrink-0 w-[82vw] max-w-[310px] sm:w-[325px] sm:max-w-none"
+                className="snap-center sm:snap-start shrink-0 w-full min-w-full sm:min-w-0 sm:w-[325px]"
               >
                 <TalentCard
                   talent={talent}
@@ -768,6 +783,29 @@ export const HomePage: React.FC<HomePageProps> = ({
                   onSelectTalent={onSelectTalent}
                 />
               </motion.div>
+            ))}
+          </div>
+
+          {/* Mobile Carousel Pagination Dots */}
+          <div className="sm:hidden flex items-center justify-center gap-1.5 mt-4">
+            {TALENTS.map((t, idx) => (
+              <button
+                key={t.id}
+                type="button"
+                aria-label={`Afficher ${t.name}`}
+                onClick={() => {
+                  if (!carouselRef.current) return;
+                  carouselRef.current.scrollTo({
+                    left: idx * (carouselRef.current.clientWidth + 12),
+                    behavior: 'smooth',
+                  });
+                }}
+                className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
+                  idx === activeCarouselIdx
+                    ? 'w-6 bg-[#1D63FF]'
+                    : 'w-1.5 bg-slate-300'
+                }`}
+              />
             ))}
           </div>
 

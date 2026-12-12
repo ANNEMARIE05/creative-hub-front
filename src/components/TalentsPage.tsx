@@ -76,26 +76,26 @@ export const TalentsPage: React.FC<TalentsPageProps> = ({
   return (
     <div className="min-h-[75vh]">
       {/* Dark Navy Page Header */}
-      <section className="bg-[#051029] text-white py-10 px-4 sm:px-6">
+      <section className="bg-[#051029] text-white py-7 sm:py-10 px-4 sm:px-6">
         <div className="max-w-[1200px] mx-auto">
-          <h1 className="font-display font-bold text-[28px] sm:text-[34px] tracking-tight">
+          <h1 className="font-display font-bold text-[23px] sm:text-[34px] tracking-tight">
             Trouver un talent créatif
           </h1>
-          <p className="mt-2 text-[15px] text-slate-300 max-w-2xl">
+          <p className="mt-1.5 sm:mt-2 text-[13.5px] sm:text-[15px] text-slate-300 max-w-2xl">
             Explorez des profils vérifiés à Abidjan, Dakar, Douala, Cotonou et Ouagadougou pour vos projets design, vidéo, développement et marketing.
           </p>
 
           {/* Search & Quick Filter Bar */}
           <div className="mt-5 sm:mt-6 grid grid-cols-2 md:grid-cols-12 gap-2.5 sm:gap-3">
             <div className="col-span-2 md:col-span-5 relative flex items-center bg-white rounded-xl">
-              <Search className="w-4.5 h-4.5 text-slate-400 ml-3.5 shrink-0" />
+              <Search className="w-4.5 h-4.5 text-slate-400 ml-3 shrink-0" />
               <input
                 type="text"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Graphiste, React Native, DaVinci, Dakar..."
                 aria-label="Rechercher un talent"
-                className="w-full py-3 pl-2.5 pr-9 text-[14px] text-[#0B1736] placeholder:text-slate-400 bg-transparent focus:outline-none rounded-xl"
+                className="w-full py-2.5 sm:py-3 pl-2.5 pr-9 text-[13.5px] sm:text-[14px] text-[#0B1736] placeholder:text-slate-400 bg-transparent focus:outline-none rounded-xl"
               />
               {query && (
                 <button
@@ -114,7 +114,7 @@ export const TalentsPage: React.FC<TalentsPageProps> = ({
                 value={categoryId}
                 onChange={(e) => setCategoryId(e.target.value)}
                 aria-label="Filtrer par métier"
-                className="w-full py-3 px-3.5 rounded-xl bg-white text-[#0B1736] text-[14px] font-medium focus:outline-none focus:ring-2 focus:ring-[#FF7A00] cursor-pointer"
+                className="w-full py-2.5 sm:py-3 px-3 sm:px-3.5 rounded-xl bg-white text-[#0B1736] text-[13px] sm:text-[14px] font-medium focus:outline-none focus:ring-2 focus:ring-[#FF7A00] cursor-pointer"
               >
                 <option value="all">Tous les métiers</option>
                 {CATEGORIES.map((c) => (
@@ -130,7 +130,7 @@ export const TalentsPage: React.FC<TalentsPageProps> = ({
                 value={countryCode}
                 onChange={(e) => setCountryCode(e.target.value as CountryCode | 'ALL')}
                 aria-label="Filtrer par pays"
-                className="w-full py-3 px-3.5 rounded-xl bg-white text-[#0B1736] text-[14px] font-medium focus:outline-none focus:ring-2 focus:ring-[#FF7A00] cursor-pointer"
+                className="w-full py-2.5 sm:py-3 px-3 sm:px-3.5 rounded-xl bg-white text-[#0B1736] text-[13px] sm:text-[14px] font-medium focus:outline-none focus:ring-2 focus:ring-[#FF7A00] cursor-pointer"
               >
                 <option value="ALL">Tous les pays</option>
                 {COUNTRIES.map((c) => (
@@ -146,7 +146,7 @@ export const TalentsPage: React.FC<TalentsPageProps> = ({
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value as 'rating' | 'price-asc' | 'reviews')}
                 aria-label="Trier les résultats"
-                className="w-full py-3 px-3.5 rounded-xl bg-white text-[#0B1736] text-[14px] font-medium focus:outline-none focus:ring-2 focus:ring-[#FF7A00] cursor-pointer"
+                className="w-full py-2.5 sm:py-3 px-3 sm:px-3.5 rounded-xl bg-white text-[#0B1736] text-[13px] sm:text-[14px] font-medium focus:outline-none focus:ring-2 focus:ring-[#FF7A00] cursor-pointer"
               >
                 <option value="rating">Mieux notés</option>
                 <option value="reviews">Plus d&apos;avis</option>

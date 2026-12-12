@@ -35,7 +35,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenAuth }) => {
           whileInView={{ opacity: 1, y: 0, scale: 1 }}
           viewport={{ once: true, amount: 0.25 }}
           transition={{ type: 'spring', stiffness: 260, damping: 24 }}
-          className="relative rounded-2xl overflow-hidden bg-gradient-to-r from-[#135DF5] via-[#1B57DC] via-55% to-[#FF7A00] px-6 sm:px-10 py-7 sm:py-8 flex flex-col lg:flex-row items-center justify-between gap-6 shadow-[0_18px_42px_rgba(12,35,98,0.18)]"
+          className="relative rounded-2xl overflow-hidden bg-gradient-to-r from-[#135DF5] via-[#1B57DC] via-55% to-[#FF7A00] px-4 sm:px-10 py-6 sm:py-8 flex flex-col lg:flex-row items-center justify-between gap-5 sm:gap-6 shadow-[0_18px_42px_rgba(12,35,98,0.18)]"
         >
           {/* Subtle animated light sheen sweep */}
           <div
@@ -43,20 +43,20 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenAuth }) => {
             className="pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/15 to-transparent animate-sheen"
           />
 
-          <div className="relative z-10 flex flex-col sm:flex-row items-center gap-5 sm:gap-7 text-center sm:text-left">
+          <div className="relative z-10 flex flex-col sm:flex-row items-center gap-4 sm:gap-7 text-center sm:text-left">
             <CreativHubLogo size="sm" />
-            <p className="font-display font-semibold text-white text-[17px] sm:text-[19px] leading-snug max-w-md">
+            <p className="font-display font-semibold text-white text-[15.5px] sm:text-[19px] leading-snug max-w-md">
               Rejoignez des milliers de créatifs et d&apos;entreprises qui construisent l&apos;avenir de l&apos;Afrique.
             </p>
           </div>
 
-          <div className="relative z-10 flex flex-wrap items-center justify-center gap-3 shrink-0">
+          <div className="relative z-10 w-full sm:w-auto grid grid-cols-1 xs:grid-cols-2 sm:flex sm:flex-wrap items-center justify-center gap-2.5 sm:gap-3 shrink-0">
             <motion.button
               type="button"
               whileHover={{ scale: 1.04, y: -1 }}
               whileTap={{ scale: 0.96 }}
               onClick={() => onOpenAuth('signup', 'creatif')}
-              className="px-5 py-2.5 rounded-xl bg-[#1D63FF] hover:bg-[#1450D6] text-white text-[14px] font-semibold border border-white/30 shadow-md transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-[#1D63FF] hover:bg-[#1450D6] text-white text-[13.5px] sm:text-[14px] font-semibold border border-white/30 shadow-md transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
               Je suis un créatif
             </motion.button>
@@ -65,7 +65,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenAuth }) => {
               whileHover={{ scale: 1.04, y: -1 }}
               whileTap={{ scale: 0.96 }}
               onClick={() => onNavigate('talents')}
-              className="px-5 py-2.5 rounded-xl bg-white hover:bg-orange-50 text-[#FF7A00] text-[14px] font-semibold shadow-md transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-white hover:bg-orange-50 text-[#FF7A00] text-[13.5px] sm:text-[14px] font-semibold shadow-md transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
               Trouver un talent
             </motion.button>
