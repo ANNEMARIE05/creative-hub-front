@@ -1,0 +1,6 @@
+{
+  "name": "CreativHub Africa",
+  "description": "Le plus grand réseau des talents créatifs d'Afrique. Recrutez les meilleurs graphistes, community managers, développeurs, vidéastes et experts du digital.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

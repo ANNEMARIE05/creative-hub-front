@@ -1,0 +1,136 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Outfit", "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+
+  --color-brand-navy: #051029;
+  --color-brand-navy-mid: #09193D;
+  --color-brand-blue: #1D63FF;
+  --color-brand-blue-hover: #1351DF;
+  --color-brand-orange: #FF7A00;
+  --color-brand-orange-hover: #E86B00;
+  --color-surface-canvas: #F6F8FC;
+}
+
+.card-depth {
+  box-shadow:
+    0 1px 2px rgba(5, 16, 41, 0.04),
+    0 10px 26px -6px rgba(11, 23, 54, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.card-depth:hover {
+  box-shadow:
+    0 4px 10px rgba(29, 99, 255, 0.08),
+    0 22px 44px -10px rgba(11, 23, 54, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 1);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+/* Smooth hide scrollbar for horizontal touch carousels */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Subtle bokeh shimmer for the Creative of the Month spotlight */
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 4.5s ease-in-out infinite;
+}
+
+.animate-float-delayed {
+  animation: floatSlow 5.2s ease-in-out 1.2s infinite;
+}
+
+.animate-float-subtle {
+  animation: floatSlow 6s ease-in-out 0.6s infinite;
+}
+
+.hero-africa-mask {
+  -webkit-mask-image: radial-gradient(ellipse 64% 70% at 50% 50%, #000 46%, rgba(0, 0, 0, 0.72) 64%, transparent 92%);
+  mask-image: radial-gradient(ellipse 64% 70% at 50% 50%, #000 46%, rgba(0, 0, 0, 0.72) 64%, transparent 92%);
+}
+
+@keyframes sheenSweep {
+  0% {
+    transform: translateX(-120%) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(260%) skewX(-18deg);
+  }
+}
+
+.animate-sheen {
+  animation: sheenSweep 6.5s ease-in-out infinite;
+}
+
+@keyframes laurelBreath {
+  0%, 100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 0.92;
+  }
+  50% {
+    transform: scale(1.04) rotate(1.5deg);
+    opacity: 1;
+  }
+}
+
+.animate-laurel {
+  animation: laurelBreath 4.2s ease-in-out infinite;
+}
+
+@keyframes orbitSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-orbit-slow {
+  animation: orbitSpin 28s linear infinite;
+}
+
+.animate-orbit-reverse {
+  animation: orbitSpin 36s linear infinite reverse;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-slow,
+  .animate-float-delayed,
+  .animate-float-subtle,
+  .animate-sheen,
+  .animate-laurel,
+  .animate-orbit-slow,
+  .animate-orbit-reverse {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
