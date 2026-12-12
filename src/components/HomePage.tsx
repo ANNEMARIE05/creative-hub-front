@@ -442,7 +442,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                 <svg
                   viewBox="0 0 420 420"
                   aria-hidden="true"
-                  className="pointer-events-none absolute w-[92%] h-[92%] opacity-45 animate-orbit-slow"
+                  className="pointer-events-none absolute w-[94%] h-[94%] opacity-70 animate-orbit-slow"
                   fill="none"
                 >
                   <circle
@@ -450,15 +450,16 @@ export const HomePage: React.FC<HomePageProps> = ({
                     cy="210"
                     r="176"
                     stroke="url(#orbitBlue)"
-                    strokeWidth="1"
+                    strokeWidth="1.5"
                     strokeDasharray="6 10"
+                    className="animate-dash-flow"
                   />
                   <circle cx="386" cy="210" r="4.5" fill="#FF7A00" />
                   <circle cx="88" cy="82" r="3.5" fill="#4D8BFF" />
                   <defs>
                     <linearGradient id="orbitBlue" x1="34" y1="34" x2="386" y2="386" gradientUnits="userSpaceOnUse">
-                      <stop stopColor="#4D8BFF" stopOpacity="0.8" />
-                      <stop offset="1" stopColor="#FF7A00" stopOpacity="0.6" />
+                      <stop stopColor="#4D8BFF" stopOpacity="0.95" />
+                      <stop offset="1" stopColor="#FF7A00" stopOpacity="0.85" />
                     </linearGradient>
                   </defs>
                 </svg>
@@ -466,16 +467,17 @@ export const HomePage: React.FC<HomePageProps> = ({
                 <svg
                   viewBox="0 0 420 420"
                   aria-hidden="true"
-                  className="pointer-events-none absolute w-[74%] h-[74%] opacity-35 animate-orbit-reverse"
+                  className="pointer-events-none absolute w-[76%] h-[76%] opacity-55 animate-orbit-reverse"
                   fill="none"
                 >
                   <circle
                     cx="210"
                     cy="210"
                     r="164"
-                    stroke="#4D8BFF"
-                    strokeWidth="0.9"
-                    strokeDasharray="3 12"
+                    stroke="#60A5FA"
+                    strokeWidth="1.25"
+                    strokeDasharray="4 12"
+                    className="animate-dash-flow-reverse"
                   />
                   <circle cx="210" cy="46" r="3.5" fill="#60A5FA" />
                 </svg>

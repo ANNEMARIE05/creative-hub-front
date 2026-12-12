@@ -118,12 +118,31 @@
   }
 }
 
+@keyframes dashFlow {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: -64;
+  }
+}
+
 .animate-orbit-slow {
-  animation: orbitSpin 28s linear infinite;
+  animation: orbitSpin 18s linear infinite;
+  will-change: transform;
 }
 
 .animate-orbit-reverse {
-  animation: orbitSpin 36s linear infinite reverse;
+  animation: orbitSpin 24s linear infinite reverse;
+  will-change: transform;
+}
+
+.animate-dash-flow {
+  animation: dashFlow 3.2s linear infinite;
+}
+
+.animate-dash-flow-reverse {
+  animation: dashFlow 4s linear infinite reverse;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -131,9 +150,7 @@
   .animate-float-delayed,
   .animate-float-subtle,
   .animate-sheen,
-  .animate-laurel,
-  .animate-orbit-slow,
-  .animate-orbit-reverse {
+  .animate-laurel {
     animation: none;
   }
   html {
