@@ -9,6 +9,9 @@ import {
   Send,
   Briefcase,
   X,
+  Share2,
+  Check,
+  Sparkles,
 } from 'lucide-react';
 import { TalentProfile, formatFcfa } from '../data/creativhubData';
 import { CountryFlag } from './CountryFlag';
@@ -27,10 +30,26 @@ export const TalentProfilePage: React.FC<TalentProfilePageProps> = ({
   onBack,
 }) => {
   const [contactOpen, setContactOpen] = useState(false);
+  const [selectedProjectId, setSelectedProjectId] = useState<string | null>(null);
+  const [copiedShare, setCopiedShare] = useState(false);
   const [projectTitle, setProjectTitle] = useState('');
   const [budget, setBudget] = useState(String(talent.startingPrice * 2));
   const [message, setMessage] = useState('');
   const [sent, setSent] = useState(false);
+
+  const selectedProject = talent.portfolio.find((p) => p.id === selectedProjectId) ?? null;
+
+  const handleShare = async () => {
+    try {
+      if (navigator.clipboard) {
+        await navigator.clipboard.writeText(window.location.href);
+      }
+    } catch {
+      // Ignore clipboard errors in non-HTTPS contexts
+    }
+    setCopiedShare(true);
+    window.setTimeout(() => setCopiedShare(false), 2000);
+  };
 
   const handleSendBrief = (e: React.FormEvent) => {
     e.preventDefault();
@@ -92,18 +111,34 @@ export const TalentProfilePage: React.FC<TalentProfilePageProps> = ({
                       </p>
                     </div>
 
-                    <button
-                      type="button"
-                      onClick={() => onToggleFavorite(talent.id)}
-                      aria-label="Basculer favori"
-                      className="p-2.5 rounded-xl border border-slate-200 hover:border-rose-300 text-slate-500 hover:text-rose-500 transition-colors cursor-pointer"
-                    >
-                      <Heart
-                        className={`w-5 h-5 ${
-                          isFavorite ? 'fill-rose-500 text-rose-500' : ''
-                        }`}
-                      />
-                    </button>
+                    <div className="flex items-center gap-2 shrink-0">
+                      <motion.button
+                        type="button"
+                        whileTap={{ scale: 0.9 }}
+                        onClick={handleShare}
+                        aria-label="Partager le profil"
+                        className="p-2.5 rounded-xl border border-slate-200 hover:border-[#1D63FF] text-slate-500 hover:text-[#1D63FF] transition-colors cursor-pointer"
+                      >
+                        {copiedShare ? (
+                          <Check className="w-4.5 h-4.5 text-emerald-600" />
+                        ) : (
+                          <Share2 className="w-4.5 h-4.5" />
+                        )}
+                      </motion.button>
+                      <motion.button
+                        type="button"
+                        whileTap={{ scale: 0.85 }}
+                        onClick={() => onToggleFavorite(talent.id)}
+                        aria-label="Basculer favori"
+                        className="p-2.5 rounded-xl border border-slate-200 hover:border-rose-300 text-slate-500 hover:text-rose-500 transition-colors cursor-pointer"
+                      >
+                        <Heart
+                          className={`w-5 h-5 ${
+                            isFavorite ? 'fill-rose-500 text-rose-500' : ''
+                          }`}
+                        />
+                      </motion.button>
+                    </div>
                   </div>
 
                   <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-[13px] text-slate-600">
@@ -139,29 +174,57 @@ export const TalentProfilePage: React.FC<TalentProfilePageProps> = ({
                       </React.Fragment>
                     ))}
                   </div>
+                  {/* Quick Mobile CTA so phone users don't have to scroll to the bottom */}
+                  <div className="mt-4 lg:hidden flex items-center justify-between gap-3 pt-4 border-t border-slate-100">
+                    <div>
+                      <div className="text-[11px] text-slate-400">Tarif de départ</div>
+                      <div className="font-display font-extrabold text-[18px] text-[#0B1736] tabular-nums">
+                        {formatFcfa(talent.startingPrice)}
+                      </div>
+                    </div>
+                    <motion.button
+                      type="button"
+                      whileTap={{ scale: 0.96 }}
+                      onClick={() => setContactOpen(true)}
+                      className="px-4 py-2.5 rounded-xl bg-[#FF7A00] hover:bg-[#E86B00] text-white font-semibold text-[13.5px] shadow-[0_6px_16px_rgba(255,122,0,0.28)] inline-flex items-center gap-1.5 cursor-pointer"
+                    >
+                      <Send className="w-3.5 h-3.5" />
+                      <span>Contacter</span>
+                    </motion.button>
+                  </div>
                 </div>
               </div>
             </div>
 
             {/* Portfolio Showcase */}
-            <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
-              <h2 className="font-display font-bold text-[19px] text-[#0B1736] mb-4">
-                Réalisations sélectionnées
-              </h2>
+            <div className="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm">
+              <div className="flex items-center justify-between gap-2 mb-4">
+                <h2 className="font-display font-bold text-[19px] text-[#0B1736]">
+                  Réalisations sélectionnées
+                </h2>
+                <span className="text-[12px] text-slate-400">Touchez pour explorer</span>
+              </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {talent.portfolio.map((proj) => (
-                  <div
+                  <motion.button
                     key={proj.id}
-                    className="rounded-xl border border-slate-200 overflow-hidden bg-slate-50"
+                    type="button"
+                    whileHover={{ y: -4 }}
+                    whileTap={{ scale: 0.98 }}
+                    onClick={() => setSelectedProjectId(proj.id)}
+                    className="group text-left rounded-xl border border-slate-200 hover:border-[#1D63FF]/50 overflow-hidden bg-slate-50 transition-all shadow-xs hover:shadow-md cursor-pointer"
                   >
                     <div
-                      className="h-32 p-4 flex flex-col justify-between text-white"
+                      className="h-32 p-4 flex flex-col justify-between text-white relative overflow-hidden"
                       style={{
                         background: `linear-gradient(135deg, ${proj.palette[0]}, ${proj.palette[1]})`,
                       }}
                     >
-                      <span className="text-[11.5px] font-medium text-white/80">
-                        {proj.client} · {proj.year}
+                      <span className="text-[11.5px] font-medium text-white/85 flex items-center justify-between">
+                        <span>
+                          {proj.client} · {proj.year}
+                        </span>
+                        <Sparkles className="w-3.5 h-3.5 opacity-70 group-hover:opacity-100 transition-opacity" />
                       </span>
                       <h3 className="font-display font-bold text-[17px] leading-snug">
                         {proj.title}
@@ -170,7 +233,7 @@ export const TalentProfilePage: React.FC<TalentProfilePageProps> = ({
                     <p className="p-4 text-[13.5px] text-slate-600 leading-relaxed">
                       {proj.summary}
                     </p>
-                  </div>
+                  </motion.button>
                 ))}
               </div>
             </div>
@@ -262,7 +325,7 @@ export const TalentProfilePage: React.FC<TalentProfilePageProps> = ({
               initial={{ opacity: 0, scale: 0.95, y: 12 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.96, y: 8 }}
-              className="relative w-full max-w-lg bg-white rounded-2xl shadow-2xl p-6 border border-slate-200"
+              className="relative w-full max-w-lg max-h-[90vh] overflow-y-auto bg-white rounded-2xl shadow-2xl p-5 sm:p-6 border border-slate-200"
             >
               <div className="flex items-center justify-between mb-4">
                 <h3 className="font-display font-bold text-[19px] text-[#0B1736]">
@@ -337,6 +400,76 @@ export const TalentProfilePage: React.FC<TalentProfilePageProps> = ({
                   </button>
                 </form>
               )}
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
+      {/* Interactive Portfolio Project Preview Modal */}
+      <AnimatePresence>
+        {selectedProject && (
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={() => setSelectedProjectId(null)}
+              className="absolute inset-0 bg-[#051029]/75 backdrop-blur-sm"
+            />
+            <motion.div
+              initial={{ opacity: 0, scale: 0.94, y: 14 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.95, y: 10 }}
+              className="relative w-full max-w-lg max-h-[90vh] overflow-y-auto bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden"
+            >
+              <div
+                className="p-6 text-white relative"
+                style={{
+                  background: `linear-gradient(135deg, ${selectedProject.palette[0]}, ${selectedProject.palette[1]})`,
+                }}
+              >
+                <button
+                  type="button"
+                  onClick={() => setSelectedProjectId(null)}
+                  aria-label="Fermer l'aperçu"
+                  className="absolute top-4 right-4 p-1.5 rounded-lg bg-black/20 hover:bg-black/35 text-white transition-colors cursor-pointer"
+                >
+                  <X className="w-5 h-5" />
+                </button>
+                <p className="text-[12px] font-medium text-white/85">
+                  {selectedProject.client} · {selectedProject.year}
+                </p>
+                <h3 className="mt-1 font-display font-bold text-[22px] leading-snug pr-8">
+                  {selectedProject.title}
+                </h3>
+              </div>
+              <div className="p-6 space-y-4">
+                <p className="text-[14.5px] text-slate-600 leading-relaxed">
+                  {selectedProject.summary}
+                </p>
+                <div className="flex flex-wrap gap-2">
+                  {talent.skills.slice(0, 4).map((skill) => (
+                    <span
+                      key={skill}
+                      className="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-[12px] font-medium"
+                    >
+                      {skill}
+                    </span>
+                  ))}
+                </div>
+                <motion.button
+                  type="button"
+                  whileTap={{ scale: 0.97 }}
+                  onClick={() => {
+                    setSelectedProjectId(null);
+                    setProjectTitle(`Projet similaire à : ${selectedProject.title}`);
+                    setContactOpen(true);
+                  }}
+                  className="w-full py-3 rounded-xl bg-[#FF7A00] hover:bg-[#E86B00] text-white font-semibold text-[14.5px] flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                >
+                  <Send className="w-4 h-4" />
+                  <span>Demander un projet similaire</span>
+                </motion.button>
+              </div>
             </motion.div>
           </div>
         )}

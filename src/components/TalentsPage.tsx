@@ -86,8 +86,8 @@ export const TalentsPage: React.FC<TalentsPageProps> = ({
           </p>
 
           {/* Search & Quick Filter Bar */}
-          <div className="mt-6 grid grid-cols-1 md:grid-cols-12 gap-3">
-            <div className="md:col-span-5 relative flex items-center bg-white rounded-xl">
+          <div className="mt-5 sm:mt-6 grid grid-cols-2 md:grid-cols-12 gap-2.5 sm:gap-3">
+            <div className="col-span-2 md:col-span-5 relative flex items-center bg-white rounded-xl">
               <Search className="w-4.5 h-4.5 text-slate-400 ml-3.5 shrink-0" />
               <input
                 type="text"
@@ -109,7 +109,7 @@ export const TalentsPage: React.FC<TalentsPageProps> = ({
               )}
             </div>
 
-            <div className="md:col-span-3">
+            <div className="col-span-2 sm:col-span-1 md:col-span-3">
               <select
                 value={categoryId}
                 onChange={(e) => setCategoryId(e.target.value)}
@@ -125,7 +125,7 @@ export const TalentsPage: React.FC<TalentsPageProps> = ({
               </select>
             </div>
 
-            <div className="md:col-span-2">
+            <div className="col-span-1 md:col-span-2">
               <select
                 value={countryCode}
                 onChange={(e) => setCountryCode(e.target.value as CountryCode | 'ALL')}
@@ -141,7 +141,7 @@ export const TalentsPage: React.FC<TalentsPageProps> = ({
               </select>
             </div>
 
-            <div className="md:col-span-2">
+            <div className="col-span-1 md:col-span-2">
               <select
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value as 'rating' | 'price-asc' | 'reviews')}
@@ -160,30 +160,44 @@ export const TalentsPage: React.FC<TalentsPageProps> = ({
       {/* Results & Category Tabs */}
       <section className="max-w-[1200px] mx-auto px-4 sm:px-6 py-8">
         <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
-          <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+          <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 max-w-full">
             <button
               type="button"
               onClick={() => setCategoryId('all')}
-              className={`px-3.5 py-2 rounded-lg text-[13px] font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+              className={`relative px-3.5 py-2 rounded-lg text-[13px] font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                 categoryId === 'all'
-                  ? 'bg-[#0B1736] text-white'
+                  ? 'text-white'
                   : 'bg-white border border-slate-200 text-slate-600 hover:text-[#0B1736]'
               }`}
             >
-              Tous
+              {categoryId === 'all' && (
+                <motion.span
+                  layoutId="talents-cat-pill"
+                  transition={{ type: 'spring', stiffness: 450, damping: 32 }}
+                  className="absolute inset-0 rounded-lg bg-[#0B1736]"
+                />
+              )}
+              <span className="relative z-10">Tous</span>
             </button>
             {CATEGORIES.map((c) => (
               <button
                 key={c.id}
                 type="button"
                 onClick={() => setCategoryId(c.id)}
-                className={`px-3.5 py-2 rounded-lg text-[13px] font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                className={`relative px-3.5 py-2 rounded-lg text-[13px] font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   categoryId === c.id
-                    ? 'bg-[#1D63FF] text-white'
+                    ? 'text-white'
                     : 'bg-white border border-slate-200 text-slate-600 hover:text-[#0B1736]'
                 }`}
               >
-                {c.title}
+                {categoryId === c.id && (
+                  <motion.span
+                    layoutId="talents-cat-pill"
+                    transition={{ type: 'spring', stiffness: 450, damping: 32 }}
+                    className="absolute inset-0 rounded-lg bg-[#1D63FF]"
+                  />
+                )}
+                <span className="relative z-10">{c.title}</span>
               </button>
             ))}
           </div>

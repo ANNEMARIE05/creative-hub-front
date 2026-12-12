@@ -69,17 +69,64 @@ const CATEGORY_ICONS = {
 };
 
 const BUSINESS_STEPS = [
-  { num: '1.', label: 'Publiez votre besoin', icon: FilePlus2 },
-  { num: '2.', label: 'Recevez des propositions', icon: Users },
-  { num: '3.', label: 'Choisissez le professionnel', icon: CheckCircle2 },
-  { num: '4.', label: 'Suivez votre projet', icon: MonitorCheck },
+  {
+    num: '1.',
+    label: 'Publiez votre besoin',
+    detail: 'Décrivez votre projet, votre budget en FCFA et vos délais en 2 minutes.',
+    icon: FilePlus2,
+  },
+  {
+    num: '2.',
+    label: 'Recevez des propositions',
+    detail: 'Comparez rapidement les portfolios et tarifs des créatifs disponibles.',
+    icon: Users,
+  },
+  {
+    num: '3.',
+    label: 'Choisissez le professionnel',
+    detail: 'Sélectionnez le profil vérifié qui correspond le mieux à votre vision.',
+    icon: CheckCircle2,
+  },
+  {
+    num: '4.',
+    label: 'Suivez votre projet',
+    detail: 'Échangez, validez les livrables et réglez en toute sécurité.',
+    icon: MonitorCheck,
+  },
 ];
 
 const CREATIVE_STEPS = [
-  { num: '1.', label: 'Créez votre profil', icon: UserPlus },
-  { num: '2.', label: 'Présentez votre portfolio', icon: Images },
-  { num: '3.', label: 'Recevez des missions', icon: ClipboardCheck },
-  { num: '4.', label: 'Développez votre activité', icon: BarChart3 },
+  {
+    num: '1.',
+    label: 'Créez votre profil',
+    detail: 'Présentez vos spécialités, votre ville et votre tarif de départ.',
+    icon: UserPlus,
+  },
+  {
+    num: '2.',
+    label: 'Présentez votre portfolio',
+    detail: 'Ajoutez vos meilleures réalisations pour convaincre les recruteurs.',
+    icon: Images,
+  },
+  {
+    num: '3.',
+    label: 'Recevez des missions',
+    detail: 'Postulez aux briefs publiés ou recevez des demandes directes.',
+    icon: ClipboardCheck,
+  },
+  {
+    num: '4.',
+    label: 'Développez votre activité',
+    detail: 'Encaissez via Wave, Orange Money, MoMo ou carte et fidélisez vos clients.',
+    icon: BarChart3,
+  },
+];
+
+const QUICK_SEARCH_CHIPS = [
+  { label: 'Graphiste', categoryId: 'graphiste' },
+  { label: 'Développeur', categoryId: 'dev' },
+  { label: 'Monteur vidéo', categoryId: 'montage' },
+  { label: 'Community Manager', categoryId: 'cm' },
 ];
 
 const WHY_FEATURES = [
@@ -155,6 +202,8 @@ export const HomePage: React.FC<HomePageProps> = ({
   const [searchQuery, setSearchQuery] = useState('');
   const [showSuggestions, setShowSuggestions] = useState(false);
   const [spotlightPaused, setSpotlightPaused] = useState(false);
+  const [howTab, setHowTab] = useState<'entreprise' | 'creatif'>('entreprise');
+  const [activeStepIdx, setActiveStepIdx] = useState<number>(0);
   const carouselRef = useRef<HTMLDivElement>(null);
 
   // Interactive 3D Hero Parallax tracking cursor smoothly
@@ -237,15 +286,29 @@ export const HomePage: React.FC<HomePageProps> = ({
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_72%_45%,rgba(29,99,255,0.22),transparent_58%),radial-gradient(ellipse_at_15%_80%,rgba(255,122,0,0.08),transparent_48%)]" />
         </div>
 
-        <div className="relative max-w-[1200px] mx-auto px-4 sm:px-6 pt-10 pb-14 lg:pt-12 lg:pb-16">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-6 items-center">
+        <div className="relative max-w-[1200px] mx-auto px-4 sm:px-6 pt-7 pb-10 sm:pt-10 sm:pb-14 lg:pt-12 lg:pb-16">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-center">
             {/* Left Copy + Search + Dual CTAs */}
             <div className="lg:col-span-6 relative z-30">
+              {/* Live pulsing badge */}
+              <motion.div
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.35 }}
+                className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 border border-white/15 text-[12px] sm:text-[12.5px] font-medium text-slate-200 mb-4 backdrop-blur-sm"
+              >
+                <span className="relative flex h-2 w-2">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+                  <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-400" />
+                </span>
+                <span>+120 créatifs disponibles maintenant</span>
+              </motion.div>
+
               <motion.h1
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-                className="font-display font-extrabold text-[clamp(2.2rem,4.2vw,3.45rem)] leading-[1.1] tracking-tight text-white [text-wrap:balance]"
+                className="font-display font-extrabold text-[clamp(1.85rem,6.8vw,3.45rem)] leading-[1.1] tracking-tight text-white [text-wrap:balance]"
               >
                 Le plus grand réseau des{' '}
                 <span className="text-[#FF7A00]">talents créatifs</span>{' '}
@@ -256,7 +319,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.45, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
-                className="mt-5 text-[15.5px] sm:text-[16.5px] text-slate-300 leading-relaxed max-w-[500px]"
+                className="mt-4 sm:mt-5 text-[14.5px] sm:text-[16.5px] text-slate-300 leading-relaxed max-w-[500px]"
               >
                 Recrutez les meilleurs graphistes, community managers, développeurs, vidéastes et experts du digital, ou développez votre activité en trouvant de nouveaux clients.
               </motion.p>
@@ -267,11 +330,11 @@ export const HomePage: React.FC<HomePageProps> = ({
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.45, delay: 0.16, ease: [0.16, 1, 0.3, 1] }}
                 onSubmit={handleSearchSubmit}
-                className="relative mt-7 max-w-[490px]"
+                className="relative mt-6 sm:mt-7 max-w-[490px]"
               >
                 <div className="relative z-30">
-                  <div className="relative flex items-center bg-white rounded-xl shadow-[0_12px_30px_rgba(0,0,0,0.28)] focus-within:ring-2 focus-within:ring-[#FF7A00] transition-shadow">
-                    <Search className="w-5 h-5 text-slate-400 ml-4 shrink-0" />
+                  <div className="relative flex items-center bg-white rounded-xl shadow-[0_12px_30px_rgba(0,0,0,0.28)] focus-within:ring-2 focus-within:ring-[#FF7A00] transition-shadow p-1">
+                    <Search className="w-5 h-5 text-slate-400 ml-3 shrink-0" />
                     <input
                       type="text"
                       value={searchQuery}
@@ -280,8 +343,16 @@ export const HomePage: React.FC<HomePageProps> = ({
                       onChange={(e) => setSearchQuery(e.target.value)}
                       placeholder="Quel talent recherchez-vous ?"
                       aria-label="Quel talent recherchez-vous ?"
-                      className="w-full py-3.5 pl-3 pr-4 text-[15px] text-[#0B1736] placeholder:text-slate-400 bg-transparent focus:outline-none rounded-xl"
+                      className="w-full py-2.5 sm:py-3 pl-2.5 pr-2 text-[14.5px] sm:text-[15px] text-[#0B1736] placeholder:text-slate-400 bg-transparent focus:outline-none rounded-xl min-w-0"
                     />
+                    <motion.button
+                      type="submit"
+                      whileTap={{ scale: 0.94 }}
+                      aria-label="Rechercher"
+                      className="sm:hidden px-3.5 py-2.5 rounded-lg bg-[#051029] text-white text-[13px] font-semibold shrink-0 cursor-pointer"
+                    >
+                      OK
+                    </motion.button>
                   </div>
 
                   <AnimatePresence>
@@ -316,13 +387,30 @@ export const HomePage: React.FC<HomePageProps> = ({
                   </AnimatePresence>
                 </div>
 
+                {/* 1-Tap Quick Filter Chips */}
+                <div className="mt-3 flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+                  <span className="text-[11.5px] text-slate-400 shrink-0 mr-0.5">Populaire :</span>
+                  {QUICK_SEARCH_CHIPS.map((chip) => (
+                    <motion.button
+                      key={chip.categoryId}
+                      type="button"
+                      whileHover={{ scale: 1.04 }}
+                      whileTap={{ scale: 0.94 }}
+                      onClick={() => onExploreTalents({ categoryId: chip.categoryId })}
+                      className="px-2.5 py-1 rounded-full bg-white/8 hover:bg-white/15 border border-white/12 text-[11.5px] font-medium text-slate-200 hover:text-white transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                    >
+                      {chip.label}
+                    </motion.button>
+                  ))}
+                </div>
+
                 {/* Primary & Secondary CTAs */}
-                <div className="mt-4 flex flex-wrap items-center gap-3.5">
+                <div className="mt-4 grid grid-cols-1 xs:grid-cols-2 sm:flex sm:flex-wrap items-center gap-2.5 sm:gap-3.5">
                   <motion.button
                     type="submit"
                     whileHover={{ scale: 1.03, y: -1 }}
-                    whileTap={{ scale: 0.97 }}
-                    className="group flex-1 sm:flex-none inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-[#FF7A00] hover:bg-[#E86B00] text-white font-semibold text-[15px] shadow-[0_10px_24px_rgba(255,122,0,0.34)] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                    whileTap={{ scale: 0.96 }}
+                    className="group w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-3.5 rounded-xl bg-[#FF7A00] hover:bg-[#E86B00] text-white font-semibold text-[14.5px] sm:text-[15px] shadow-[0_10px_24px_rgba(255,122,0,0.34)] transition-colors whitespace-nowrap cursor-pointer"
                   >
                     <span>Trouver un talent</span>
                     <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
@@ -331,9 +419,9 @@ export const HomePage: React.FC<HomePageProps> = ({
                   <motion.button
                     type="button"
                     whileHover={{ scale: 1.03, y: -1 }}
-                    whileTap={{ scale: 0.97 }}
+                    whileTap={{ scale: 0.96 }}
                     onClick={() => onOpenAuth('signup', 'creatif')}
-                    className="group flex-1 sm:flex-none inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-[#1D63FF] hover:bg-[#1351DF] text-white font-semibold text-[15px] shadow-[0_10px_24px_rgba(29,99,255,0.34)] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                    className="group w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-3.5 rounded-xl bg-[#1D63FF] hover:bg-[#1351DF] text-white font-semibold text-[14.5px] sm:text-[15px] shadow-[0_10px_24px_rgba(29,99,255,0.34)] transition-colors whitespace-nowrap cursor-pointer"
                   >
                     <span>Je suis un créatif</span>
                     <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
@@ -347,9 +435,9 @@ export const HomePage: React.FC<HomePageProps> = ({
               initial={{ opacity: 0, scale: 0.94 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-              className="lg:col-span-6 relative flex items-center justify-center"
+              className="lg:col-span-6 relative flex flex-col items-center justify-center"
             >
-              <div className="relative w-full max-w-[560px] aspect-[4/3] flex items-center justify-center">
+              <div className="relative w-full max-w-[440px] sm:max-w-[560px] aspect-[4/3] flex items-center justify-center">
                 {/* Subtle animated orbital rings echoing the CreativHub network */}
                 <svg
                   viewBox="0 0 420 420"
@@ -405,20 +493,20 @@ export const HomePage: React.FC<HomePageProps> = ({
                   />
                 </motion.div>
 
-                {/* Floating Stat Card 1: +10 000 Talents actifs (Top Right) */}
+                {/* Floating Stat Cards on Tablet & Desktop (hidden on phones to prevent overlap) */}
                 <motion.div
                   style={{ x: cardFastX, y: cardFastY }}
                   initial={{ opacity: 0, y: 18, scale: 0.92 }}
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   whileHover={{ scale: 1.07 }}
                   transition={{ type: 'spring', stiffness: 320, damping: 22, delay: 0.2 }}
-                  className="animate-float-slow absolute top-3 right-1 sm:top-5 sm:right-4 bg-white/95 backdrop-blur-md text-[#0B1736] rounded-2xl px-4 py-3 shadow-[0_18px_40px_rgba(0,0,0,0.38)] border border-white flex items-center gap-3.5 cursor-default"
+                  className="hidden sm:flex animate-float-slow absolute top-5 right-4 bg-white/95 backdrop-blur-md text-[#0B1736] rounded-2xl px-4 py-3 shadow-[0_18px_40px_rgba(0,0,0,0.38)] border border-white items-center gap-3.5 cursor-default"
                 >
                   <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#FFF2E8] to-[#FFE1CC] text-[#FF6B2C] flex items-center justify-center shrink-0 shadow-xs">
                     <Users className="w-5 h-5" />
                   </div>
                   <div className="leading-tight">
-                    <div className="font-display font-extrabold text-[16px] sm:text-[17px] tabular-nums">
+                    <div className="font-display font-extrabold text-[17px] tabular-nums">
                       <AnimatedCount target={10000} />
                     </div>
                     <div className="text-[12px] text-slate-500 font-medium whitespace-nowrap">
@@ -427,20 +515,19 @@ export const HomePage: React.FC<HomePageProps> = ({
                   </div>
                 </motion.div>
 
-                {/* Floating Stat Card 2: +4 500 Entreprises (Middle Left) */}
                 <motion.div
                   style={{ x: cardMidX, y: cardMidY }}
                   initial={{ opacity: 0, x: -18, scale: 0.92 }}
                   animate={{ opacity: 1, x: 0, scale: 1 }}
                   whileHover={{ scale: 1.07 }}
                   transition={{ type: 'spring', stiffness: 320, damping: 22, delay: 0.32 }}
-                  className="animate-float-delayed absolute left-0 sm:left-2 top-[54%] -translate-y-1/2 bg-white/95 backdrop-blur-md text-[#0B1736] rounded-2xl px-4 py-3 shadow-[0_18px_40px_rgba(0,0,0,0.38)] border border-white flex items-center gap-3.5 cursor-default"
+                  className="hidden sm:flex animate-float-delayed absolute left-2 top-[54%] -translate-y-1/2 bg-white/95 backdrop-blur-md text-[#0B1736] rounded-2xl px-4 py-3 shadow-[0_18px_40px_rgba(0,0,0,0.38)] border border-white items-center gap-3.5 cursor-default"
                 >
                   <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#ECF3FF] to-[#D4E5FF] text-[#1D63FF] flex items-center justify-center shrink-0 shadow-xs">
                     <Building2 className="w-5 h-5" />
                   </div>
                   <div className="leading-tight">
-                    <div className="font-display font-extrabold text-[16px] sm:text-[17px] tabular-nums">
+                    <div className="font-display font-extrabold text-[17px] tabular-nums">
                       <AnimatedCount target={4500} />
                     </div>
                     <div className="text-[12px] text-slate-500 font-medium whitespace-nowrap">
@@ -449,20 +536,19 @@ export const HomePage: React.FC<HomePageProps> = ({
                   </div>
                 </motion.div>
 
-                {/* Floating Stat Card 3: +25 000 Missions réalisées (Bottom Right) */}
                 <motion.div
                   style={{ x: cardFastX, y: cardMidY }}
                   initial={{ opacity: 0, y: 18, scale: 0.92 }}
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   whileHover={{ scale: 1.07 }}
                   transition={{ type: 'spring', stiffness: 320, damping: 22, delay: 0.42 }}
-                  className="animate-float-subtle absolute bottom-4 right-1 sm:bottom-6 sm:right-2 bg-white/95 backdrop-blur-md text-[#0B1736] rounded-2xl px-4 py-3 shadow-[0_18px_40px_rgba(0,0,0,0.38)] border border-white flex items-center gap-3.5 cursor-default"
+                  className="hidden sm:flex animate-float-subtle absolute bottom-6 right-2 bg-white/95 backdrop-blur-md text-[#0B1736] rounded-2xl px-4 py-3 shadow-[0_18px_40px_rgba(0,0,0,0.38)] border border-white items-center gap-3.5 cursor-default"
                 >
                   <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#FFF4E5] to-[#FFE0B8] text-[#FF7A00] flex items-center justify-center shrink-0 shadow-xs">
                     <Briefcase className="w-5 h-5" />
                   </div>
                   <div className="leading-tight">
-                    <div className="font-display font-extrabold text-[16px] sm:text-[17px] tabular-nums">
+                    <div className="font-display font-extrabold text-[17px] tabular-nums">
                       <AnimatedCount target={25000} />
                     </div>
                     <div className="text-[12px] text-slate-500 font-medium whitespace-nowrap">
@@ -470,6 +556,36 @@ export const HomePage: React.FC<HomePageProps> = ({
                     </div>
                   </div>
                 </motion.div>
+              </div>
+
+              {/* Clean Native-Style 3-Column Stat Grid on Mobile */}
+              <div className="sm:hidden grid grid-cols-3 gap-2 w-full mt-3">
+                {[
+                  { icon: Users, target: 10000, label: 'Talents', color: 'text-[#FF7A00]', bg: 'bg-[#FF7A00]/15' },
+                  { icon: Building2, target: 4500, label: 'Entreprises', color: 'text-[#60A5FA]', bg: 'bg-[#1D63FF]/20' },
+                  { icon: Briefcase, target: 25000, label: 'Missions', color: 'text-amber-400', bg: 'bg-amber-400/15' },
+                ].map((stat, idx) => {
+                  const StatIcon = stat.icon;
+                  return (
+                    <motion.div
+                      key={stat.label}
+                      initial={{ opacity: 0, y: 12 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.35, delay: 0.18 + idx * 0.08 }}
+                      className="rounded-xl bg-white/8 border border-white/12 backdrop-blur-sm px-2.5 py-2.5 text-center"
+                    >
+                      <div className={`w-7 h-7 rounded-lg ${stat.bg} ${stat.color} flex items-center justify-center mx-auto mb-1.5`}>
+                        <StatIcon className="w-3.5 h-3.5" />
+                      </div>
+                      <div className="font-display font-extrabold text-[13.5px] text-white tabular-nums leading-tight">
+                        <AnimatedCount target={stat.target} />
+                      </div>
+                      <div className="text-[10.5px] text-slate-300 mt-0.5 truncate">
+                        {stat.label}
+                      </div>
+                    </motion.div>
+                  );
+                })}
               </div>
             </motion.div>
           </div>
@@ -495,7 +611,7 @@ export const HomePage: React.FC<HomePageProps> = ({
           </p>
         </motion.div>
 
-        <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div className="mt-6 sm:mt-8 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
           {CATEGORIES.map((category, idx) => {
             const Icon = CATEGORY_ICONS[category.iconKey];
             return (
@@ -504,45 +620,45 @@ export const HomePage: React.FC<HomePageProps> = ({
                 initial={{ opacity: 0, y: 24, scale: 0.96 }}
                 whileInView={{ opacity: 1, y: 0, scale: 1 }}
                 viewport={{ once: true, amount: 0.15 }}
-                transition={{ type: 'spring', stiffness: 280, damping: 22, delay: idx * 0.05 }}
+                transition={{ type: 'spring', stiffness: 280, damping: 22, delay: idx * 0.04 }}
               >
                 <TiltCard
                   maxTilt={7}
                   glareColor="rgba(255, 122, 0, 0.12)"
                   onClick={() => onExploreTalents({ categoryId: category.id })}
-                  className="bg-white rounded-2xl border border-slate-200/85 p-5 card-depth hover:border-[#1D63FF]/45 transition-colors cursor-pointer h-full flex flex-col justify-between"
+                  className="bg-white rounded-2xl border border-slate-200/85 p-3.5 sm:p-5 card-depth hover:border-[#1D63FF]/45 transition-colors cursor-pointer h-full flex flex-col justify-between"
                 >
-                  <div className="flex items-start justify-between gap-3">
+                  <div className="flex items-start justify-between gap-2">
                     <div
-                      className="w-14 h-14 rounded-2xl flex items-center justify-center shrink-0 shadow-sm transition-transform duration-300 group-hover/tilt:scale-110 group-hover/tilt:-rotate-6"
+                      className="w-11 h-11 sm:w-14 sm:h-14 rounded-xl sm:rounded-2xl flex items-center justify-center shrink-0 shadow-sm transition-transform duration-300 group-hover/tilt:scale-110 group-hover/tilt:-rotate-6"
                       style={{ backgroundColor: category.accentBg, color: category.accentColor }}
                     >
-                      <Icon className="w-7 h-7" />
+                      <Icon className="w-5 h-5 sm:w-7 sm:h-7" />
                     </div>
-                    <div className="inline-flex items-center gap-1 text-[13px] font-bold text-[#0B1736] tabular-nums bg-amber-50 px-2.5 py-1 rounded-lg">
-                      <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
+                    <div className="inline-flex items-center gap-1 text-[11.5px] sm:text-[13px] font-bold text-[#0B1736] tabular-nums bg-amber-50 px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-lg">
+                      <Star className="w-3 h-3 sm:w-3.5 sm:h-3.5 fill-amber-400 text-amber-400" />
                       <span>{category.rating.toFixed(1)}</span>
                     </div>
                   </div>
 
-                  <div className="mt-4">
-                    <h3 className="font-display font-bold text-[17.5px] text-[#0B1736] leading-snug">
+                  <div className="mt-3 sm:mt-4">
+                    <h3 className="font-display font-bold text-[14.5px] sm:text-[17.5px] text-[#0B1736] leading-snug">
                       {category.title}
                     </h3>
-                    <p className="mt-1 text-[13px] text-slate-500 tabular-nums">
+                    <p className="mt-0.5 sm:mt-1 text-[11.5px] sm:text-[13px] text-slate-500 tabular-nums">
                       {category.prosCount} disponibles
                     </p>
                   </div>
 
-                  <div className="mt-4 pt-3.5 border-t border-slate-100 flex items-center justify-between">
-                    <div>
-                      <span className="block text-[11px] text-slate-400">À partir de</span>
-                      <span className="font-display font-extrabold text-[15px] text-[#0B1736] tabular-nums">
+                  <div className="mt-3 sm:mt-4 pt-2.5 sm:pt-3.5 border-t border-slate-100 flex items-center justify-between gap-1">
+                    <div className="min-w-0">
+                      <span className="block text-[10px] sm:text-[11px] text-slate-400">À partir de</span>
+                      <span className="font-display font-extrabold text-[13px] sm:text-[15px] text-[#0B1736] tabular-nums truncate block">
                         {formatFcfa(category.startingPrice)}
                       </span>
                     </div>
-                    <span className="w-8 h-8 rounded-full bg-slate-100 group-hover/tilt:bg-[#1D63FF] text-slate-500 group-hover/tilt:text-white flex items-center justify-center transition-colors">
-                      <ArrowRight className="w-4 h-4" />
+                    <span className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-slate-100 group-hover/tilt:bg-[#1D63FF] text-slate-500 group-hover/tilt:text-white flex items-center justify-center transition-colors shrink-0">
+                      <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                     </span>
                   </div>
                 </TiltCard>
@@ -574,24 +690,46 @@ export const HomePage: React.FC<HomePageProps> = ({
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.35 }}
-          className="flex items-center justify-between gap-4 mb-6"
+          className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 sm:gap-4 mb-5 sm:mb-6"
         >
           <div>
-            <h2 className="font-display font-bold text-[24px] sm:text-[28px] text-[#0B1736] tracking-tight">
+            <h2 className="font-display font-bold text-[22px] sm:text-[28px] text-[#0B1736] tracking-tight">
               Les meilleurs talents du moment
             </h2>
-            <p className="text-[14px] text-slate-500 mt-1">
+            <p className="text-[13.5px] sm:text-[14px] text-slate-500 mt-1">
               Les créatifs les mieux notés par les entreprises africaines cette semaine.
             </p>
           </div>
-          <button
-            type="button"
-            onClick={() => onExploreTalents()}
-            className="group inline-flex items-center gap-1.5 text-[14px] font-semibold text-[#1D63FF] hover:text-[#1351DF] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-          >
-            <span>Voir tous les talents</span>
-            <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
-          </button>
+          <div className="flex items-center justify-between sm:justify-end gap-3">
+            <button
+              type="button"
+              onClick={() => onExploreTalents()}
+              className="group inline-flex items-center gap-1.5 text-[13.5px] sm:text-[14px] font-semibold text-[#1D63FF] hover:text-[#1351DF] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            >
+              <span>Voir tous les talents</span>
+              <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
+            </button>
+            <div className="flex md:hidden items-center gap-1.5">
+              <motion.button
+                type="button"
+                whileTap={{ scale: 0.9 }}
+                onClick={() => scrollCarousel('left')}
+                aria-label="Talents précédents"
+                className="w-8 h-8 rounded-full bg-white border border-slate-200 shadow-xs flex items-center justify-center text-slate-600 cursor-pointer"
+              >
+                <ChevronLeft className="w-4 h-4" />
+              </motion.button>
+              <motion.button
+                type="button"
+                whileTap={{ scale: 0.9 }}
+                onClick={() => scrollCarousel('right')}
+                aria-label="Talents suivants"
+                className="w-8 h-8 rounded-full bg-white border border-slate-200 shadow-xs flex items-center justify-center text-slate-600 cursor-pointer"
+              >
+                <ChevronRight className="w-4 h-4" />
+              </motion.button>
+            </div>
+          </div>
         </motion.div>
 
         <div className="relative">
@@ -610,7 +748,7 @@ export const HomePage: React.FC<HomePageProps> = ({
           {/* Horizontal Touch-Friendly Carousel with Roomy Elevated Cards */}
           <div
             ref={carouselRef}
-            className="flex gap-5 overflow-x-auto no-scrollbar snap-x snap-mandatory py-4 -my-4 px-1"
+            className="flex gap-4 sm:gap-5 overflow-x-auto no-scrollbar snap-x snap-mandatory py-4 -my-4 px-1"
           >
             {TALENTS.map((talent, idx) => (
               <motion.div
@@ -619,7 +757,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.15 }}
                 transition={{ type: 'spring', stiffness: 280, damping: 24, delay: Math.min(idx * 0.06, 0.3) }}
-                className="snap-start shrink-0 w-[300px] sm:w-[325px]"
+                className="snap-start shrink-0 w-[82vw] max-w-[310px] sm:w-[325px] sm:max-w-none"
               >
                 <TalentCard
                   talent={talent}
@@ -646,7 +784,7 @@ export const HomePage: React.FC<HomePageProps> = ({
       </section>
 
       {/* ================================================================= */}
-      {/* 4. COMMENT ÇA MARCHE ? (Split Blue Enterprises / Orange Creatives)*/}
+      {/* 4. COMMENT ÇA MARCHE ? (Interactive Mobile Switcher + Split Desk) */}
       {/* ================================================================= */}
       <section className="max-w-[1200px] mx-auto px-4 sm:px-6 py-5">
         <motion.div
@@ -654,29 +792,72 @@ export const HomePage: React.FC<HomePageProps> = ({
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-          className="rounded-2xl border border-slate-200/70 bg-gradient-to-r from-[#EEF4FF] via-[#F7F9FD] to-[#FFF4E9] px-5 sm:px-8 py-8"
+          className="rounded-2xl border border-slate-200/70 bg-gradient-to-r from-[#EEF4FF] via-[#F7F9FD] to-[#FFF4E9] px-4 sm:px-8 py-7 sm:py-8"
         >
           <h2 className="font-display font-bold text-[21px] sm:text-[24px] text-[#0B1736] text-center tracking-tight">
             Comment ça marche ?
           </h2>
 
-          <div className="mt-7 grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10">
+          {/* Interactive Segmented Switcher on Mobile & Tablet */}
+          <div className="lg:hidden mt-4 flex justify-center">
+            <div className="inline-grid grid-cols-2 p-1 rounded-xl bg-white/90 border border-slate-200/80 shadow-xs">
+              {(
+                [
+                  { id: 'entreprise', label: 'Entreprises', activeColor: 'bg-[#1D63FF]' },
+                  { id: 'creatif', label: 'Créatifs', activeColor: 'bg-[#FF7A00]' },
+                ] as const
+              ).map((tab) => {
+                const active = howTab === tab.id;
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    onClick={() => {
+                      setHowTab(tab.id);
+                      setActiveStepIdx(0);
+                    }}
+                    className={`relative px-4 py-2 rounded-lg text-[13px] font-semibold transition-colors cursor-pointer ${
+                      active ? 'text-white' : 'text-slate-600'
+                    }`}
+                  >
+                    {active && (
+                      <motion.span
+                        layoutId="how-it-works-pill"
+                        transition={{ type: 'spring', stiffness: 450, damping: 32 }}
+                        className={`absolute inset-0 rounded-lg ${tab.activeColor}`}
+                      />
+                    )}
+                    <span className="relative z-10">{tab.label}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="mt-6 sm:mt-7 grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10">
             {/* Pour les entreprises */}
-            <div>
-              <h3 className="font-display font-bold text-[16px] text-[#1D63FF] text-center mb-6">
+            <div className={howTab === 'entreprise' ? 'block' : 'hidden lg:block'}>
+              <h3 className="hidden lg:block font-display font-bold text-[16px] text-[#1D63FF] text-center mb-6">
                 Pour les entreprises
               </h3>
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 relative">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3.5 sm:gap-4 relative">
                 {BUSINESS_STEPS.map((step, i) => {
                   const Icon = step.icon;
+                  const isSelected = howTab === 'entreprise' && activeStepIdx === i;
                   return (
-                    <motion.div
+                    <motion.button
                       key={step.num}
+                      type="button"
+                      onClick={() => {
+                        setHowTab('entreprise');
+                        setActiveStepIdx(i);
+                      }}
                       initial={{ opacity: 0, y: 16 }}
                       whileInView={{ opacity: 1, y: 0 }}
                       viewport={{ once: true, amount: 0.2 }}
-                      transition={{ type: 'spring', stiffness: 320, damping: 24, delay: i * 0.08 }}
-                      className="group relative flex flex-col items-center text-center"
+                      whileTap={{ scale: 0.96 }}
+                      transition={{ type: 'spring', stiffness: 320, damping: 24, delay: i * 0.06 }}
+                      className="group relative flex flex-col items-center text-center cursor-pointer"
                     >
                       {i < BUSINESS_STEPS.length - 1 && (
                         <span
@@ -687,35 +868,50 @@ export const HomePage: React.FC<HomePageProps> = ({
                       <motion.div
                         whileHover={{ scale: 1.12, y: -3 }}
                         transition={{ type: 'spring', stiffness: 420, damping: 20 }}
-                        className="relative z-10 w-12 h-12 rounded-full bg-white shadow-[0_4px_14px_rgba(29,99,255,0.12)] border border-[#D8E6FF] text-[#1D63FF] flex items-center justify-center mb-3"
+                        className={`relative z-10 w-12 h-12 rounded-full shadow-[0_4px_14px_rgba(29,99,255,0.12)] border flex items-center justify-center mb-2.5 transition-colors ${
+                          isSelected
+                            ? 'bg-[#1D63FF] border-[#1D63FF] text-white'
+                            : 'bg-white border-[#D8E6FF] text-[#1D63FF]'
+                        }`}
                       >
                         <Icon className="w-5 h-5" />
                       </motion.div>
-                      <p className="text-[12.5px] font-semibold text-[#0B1736] leading-snug max-w-[120px]">
+                      <p className="text-[12.5px] font-semibold text-[#0B1736] leading-snug max-w-[125px]">
                         {step.num} {step.label}
                       </p>
-                    </motion.div>
+                    </motion.button>
                   );
                 })}
               </div>
             </div>
 
             {/* Pour les créatifs */}
-            <div className="lg:border-l lg:border-slate-200/80 lg:pl-10">
-              <h3 className="font-display font-bold text-[16px] text-[#FF7A00] text-center mb-6">
+            <div
+              className={`lg:border-l lg:border-slate-200/80 lg:pl-10 ${
+                howTab === 'creatif' ? 'block' : 'hidden lg:block'
+              }`}
+            >
+              <h3 className="hidden lg:block font-display font-bold text-[16px] text-[#FF7A00] text-center mb-6">
                 Pour les créatifs
               </h3>
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 relative">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3.5 sm:gap-4 relative">
                 {CREATIVE_STEPS.map((step, i) => {
                   const Icon = step.icon;
+                  const isSelected = howTab === 'creatif' && activeStepIdx === i;
                   return (
-                    <motion.div
+                    <motion.button
                       key={step.num}
+                      type="button"
+                      onClick={() => {
+                        setHowTab('creatif');
+                        setActiveStepIdx(i);
+                      }}
                       initial={{ opacity: 0, y: 16 }}
                       whileInView={{ opacity: 1, y: 0 }}
                       viewport={{ once: true, amount: 0.2 }}
-                      transition={{ type: 'spring', stiffness: 320, damping: 24, delay: 0.14 + i * 0.08 }}
-                      className="group relative flex flex-col items-center text-center"
+                      whileTap={{ scale: 0.96 }}
+                      transition={{ type: 'spring', stiffness: 320, damping: 24, delay: 0.08 + i * 0.06 }}
+                      className="group relative flex flex-col items-center text-center cursor-pointer"
                     >
                       {i < CREATIVE_STEPS.length - 1 && (
                         <span
@@ -726,19 +922,44 @@ export const HomePage: React.FC<HomePageProps> = ({
                       <motion.div
                         whileHover={{ scale: 1.12, y: -3 }}
                         transition={{ type: 'spring', stiffness: 420, damping: 20 }}
-                        className="relative z-10 w-12 h-12 rounded-full bg-white shadow-[0_4px_14px_rgba(255,122,0,0.12)] border border-[#FFE0C2] text-[#FF7A00] flex items-center justify-center mb-3"
+                        className={`relative z-10 w-12 h-12 rounded-full shadow-[0_4px_14px_rgba(255,122,0,0.12)] border flex items-center justify-center mb-2.5 transition-colors ${
+                          isSelected
+                            ? 'bg-[#FF7A00] border-[#FF7A00] text-white'
+                            : 'bg-white border-[#FFE0C2] text-[#FF7A00]'
+                        }`}
                       >
                         <Icon className="w-5 h-5" />
                       </motion.div>
-                      <p className="text-[12.5px] font-semibold text-[#0B1736] leading-snug max-w-[120px]">
+                      <p className="text-[12.5px] font-semibold text-[#0B1736] leading-snug max-w-[125px]">
                         {step.num} {step.label}
                       </p>
-                    </motion.div>
+                    </motion.button>
                   );
                 })}
               </div>
             </div>
           </div>
+
+          {/* Interactive Step Detail Caption */}
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={`${howTab}-${activeStepIdx}`}
+              initial={{ opacity: 0, y: 6 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -6 }}
+              transition={{ duration: 0.18 }}
+              className="mt-5 mx-auto max-w-xl text-center px-4 py-2.5 rounded-xl bg-white/85 border border-slate-200/70 text-[12.5px] sm:text-[13px] text-slate-600 shadow-xs"
+            >
+              <span
+                className={`font-semibold mr-1.5 ${
+                  howTab === 'entreprise' ? 'text-[#1D63FF]' : 'text-[#FF7A00]'
+                }`}
+              >
+                Étape {activeStepIdx + 1} :
+              </span>
+              {(howTab === 'entreprise' ? BUSINESS_STEPS : CREATIVE_STEPS)[activeStepIdx]?.detail}
+            </motion.div>
+          </AnimatePresence>
         </motion.div>
       </section>
 
@@ -757,7 +978,7 @@ export const HomePage: React.FC<HomePageProps> = ({
             Pourquoi choisir CreativHub Africa ?
           </h2>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-6">
+          <div className="grid grid-cols-2 lg:grid-cols-6 gap-3 sm:gap-6">
             {WHY_FEATURES.map((feat, idx) => {
               const Icon = feat.icon;
               return (
@@ -768,16 +989,16 @@ export const HomePage: React.FC<HomePageProps> = ({
                   viewport={{ once: true, amount: 0.2 }}
                   transition={{ duration: 0.3, delay: idx * 0.05 }}
                   whileHover={{ y: -3 }}
-                  className="group flex items-start gap-3"
+                  className="group flex flex-col sm:flex-row items-start gap-2.5 sm:gap-3 rounded-xl bg-white/5 border border-white/10 p-3.5 sm:p-0 sm:bg-transparent sm:border-0"
                 >
                   <div className="w-9 h-9 rounded-lg bg-[#1D63FF]/15 border border-[#4D8BFF]/30 text-[#5BA0FF] group-hover:bg-[#1D63FF] group-hover:text-white group-hover:scale-110 transition-all duration-200 flex items-center justify-center shrink-0 mt-0.5">
                     <Icon className="w-4.5 h-4.5" />
                   </div>
                   <div>
-                    <h3 className="font-display font-semibold text-[13.5px] text-white leading-snug">
+                    <h3 className="font-display font-semibold text-[13px] sm:text-[13.5px] text-white leading-snug">
                       {feat.title}
                     </h3>
-                    <p className="mt-1 text-[11.5px] text-slate-300 leading-relaxed">
+                    <p className="mt-1 text-[11px] sm:text-[11.5px] text-slate-300 leading-relaxed">
                       {feat.description}
                     </p>
                   </div>
@@ -813,21 +1034,55 @@ export const HomePage: React.FC<HomePageProps> = ({
               className="pointer-events-none absolute right-14 bottom-6 w-24 h-24 rounded-full bg-[#FF7A00]/15 blur-xl animate-float-delayed"
             />
 
-            <div className="relative z-10 flex items-center gap-2 mb-4">
-              <h2 className="font-display font-bold text-[19px] text-white tracking-tight">
-                Créatif du mois
-              </h2>
-              <Crown className="w-4.5 h-4.5 text-[#FBBF24] fill-[#FBBF24]" />
+            <div className="relative z-10 flex items-center justify-between gap-2 mb-4">
+              <div className="flex items-center gap-2">
+                <h2 className="font-display font-bold text-[19px] text-white tracking-tight">
+                  Créatif du mois
+                </h2>
+                <Crown className="w-4.5 h-4.5 text-[#FBBF24] fill-[#FBBF24]" />
+              </div>
+              <div className="flex items-center gap-1.5">
+                <motion.button
+                  type="button"
+                  whileTap={{ scale: 0.88 }}
+                  onClick={() =>
+                    setHonoreeIdx((prev) => (prev - 1 + honorees.length) % honorees.length)
+                  }
+                  aria-label="Créatif précédent"
+                  className="w-7 h-7 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors cursor-pointer"
+                >
+                  <ChevronLeft className="w-4 h-4" />
+                </motion.button>
+                <motion.button
+                  type="button"
+                  whileTap={{ scale: 0.88 }}
+                  onClick={() => setHonoreeIdx((prev) => (prev + 1) % honorees.length)}
+                  aria-label="Créatif suivant"
+                  className="w-7 h-7 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors cursor-pointer"
+                >
+                  <ChevronRight className="w-4 h-4" />
+                </motion.button>
+              </div>
             </div>
 
             <AnimatePresence mode="wait">
               <motion.div
                 key={activeHonoree.id}
+                drag="x"
+                dragConstraints={{ left: 0, right: 0 }}
+                dragElastic={0.18}
+                onDragEnd={(_, info) => {
+                  if (info.offset.x < -45) {
+                    setHonoreeIdx((prev) => (prev + 1) % honorees.length);
+                  } else if (info.offset.x > 45) {
+                    setHonoreeIdx((prev) => (prev - 1 + honorees.length) % honorees.length);
+                  }
+                }}
                 initial={{ opacity: 0, x: 16, scale: 0.98 }}
                 animate={{ opacity: 1, x: 0, scale: 1 }}
                 exit={{ opacity: 0, x: -16, scale: 0.98 }}
                 transition={{ type: 'spring', stiffness: 320, damping: 28 }}
-                className="relative z-10 flex flex-col sm:flex-row items-center gap-5 my-auto"
+                className="relative z-10 flex flex-col sm:flex-row items-center gap-5 my-auto cursor-grab active:cursor-grabbing"
               >
                 {/* Avatar framed in animated golden laurel wreath SVG */}
                 <div className="relative w-[132px] h-[132px] flex items-center justify-center shrink-0">
@@ -949,7 +1204,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               </button>
             </motion.div>
 
-            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4">
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3 sm:gap-4">
               {COUNTRIES.map((country, idx) => (
                 <motion.div
                   key={country.code}
@@ -957,6 +1212,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                   whileInView={{ opacity: 1, y: 0, scale: 1 }}
                   viewport={{ once: true, amount: 0.2 }}
                   transition={{ type: 'spring', stiffness: 300, damping: 24, delay: idx * 0.06 }}
+                  className={idx === COUNTRIES.length - 1 ? 'col-span-2 sm:col-span-1' : ''}
                 >
                   <TiltCard
                     maxTilt={8}

@@ -42,6 +42,7 @@ export const TiltCard: React.FC<TiltCardProps> = ({
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     if (!ref.current) return;
+    if (window.matchMedia && !window.matchMedia('(hover: hover)').matches) return;
     const rect = ref.current.getBoundingClientRect();
     const x = (e.clientX - rect.left) / rect.width;
     const y = (e.clientY - rect.top) / rect.height;

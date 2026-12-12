@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { motion } from 'motion/react';
+import { AnimatePresence, motion } from 'motion/react';
 import { Check } from 'lucide-react';
 import { PRICING_TIERS, formatFcfa } from '../data/creativhubData';
 
@@ -21,30 +21,35 @@ export const TarifsPage: React.FC<TarifsPageProps> = ({ onSelectPlan }) => {
             Démarrez gratuitement et évoluez à votre rythme. Paiements acceptés par Wave, Orange Money, MTN MoMo et carte bancaire.
           </p>
 
-          {/* Segmented billing toggle */}
+          {/* Segmented billing toggle with spring highlight */}
           <div className="mt-6 inline-flex items-center p-1 bg-white/10 rounded-xl border border-white/15">
-            <button
-              type="button"
-              onClick={() => setBilling('monthly')}
-              className={`px-4 py-2 rounded-lg text-[13.5px] font-semibold transition-colors cursor-pointer whitespace-nowrap ${
-                billing === 'monthly'
-                  ? 'bg-white text-[#0B1736]'
-                  : 'text-slate-300 hover:text-white'
-              }`}
-            >
-              Mensuel
-            </button>
-            <button
-              type="button"
-              onClick={() => setBilling('annual')}
-              className={`px-4 py-2 rounded-lg text-[13.5px] font-semibold transition-colors cursor-pointer whitespace-nowrap ${
-                billing === 'annual'
-                  ? 'bg-white text-[#0B1736]'
-                  : 'text-slate-300 hover:text-white'
-              }`}
-            >
-              Annuel (-20%)
-            </button>
+            {(
+              [
+                { id: 'monthly', label: 'Mensuel' },
+                { id: 'annual', label: 'Annuel (-20%)' },
+              ] as const
+            ).map((opt) => {
+              const active = billing === opt.id;
+              return (
+                <button
+                  key={opt.id}
+                  type="button"
+                  onClick={() => setBilling(opt.id)}
+                  className={`relative px-4 py-2 rounded-lg text-[13.5px] font-semibold transition-colors cursor-pointer whitespace-nowrap ${
+                    active ? 'text-[#0B1736]' : 'text-slate-300 hover:text-white'
+                  }`}
+                >
+                  {active && (
+                    <motion.span
+                      layoutId="billing-toggle-pill"
+                      transition={{ type: 'spring', stiffness: 450, damping: 32 }}
+                      className="absolute inset-0 rounded-lg bg-white"
+                    />
+                  )}
+                  <span className="relative z-10">{opt.label}</span>
+                </button>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -56,9 +61,10 @@ export const TarifsPage: React.FC<TarifsPageProps> = ({ onSelectPlan }) => {
             return (
               <motion.div
                 key={tier.id}
-                initial={{ opacity: 0, y: 14 }}
+                initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: idx * 0.06 }}
+                whileHover={{ y: -5 }}
+                transition={{ type: 'spring', stiffness: 300, damping: 24, delay: idx * 0.06 }}
                 className={`rounded-2xl p-6 sm:p-7 flex flex-col justify-between ${
                   tier.highlight
                     ? 'bg-[#071535] text-white border-2 border-[#FF7A00] shadow-[0_18px_38px_rgba(7,21,53,0.2)]'
@@ -82,19 +88,30 @@ export const TarifsPage: React.FC<TarifsPageProps> = ({ onSelectPlan }) => {
                     {tier.audience}
                   </p>
 
-                  <div className="mt-6 pb-6 border-b border-current/10">
-                    <span className="font-display font-extrabold text-[32px] tabular-nums">
-                      {price === 0 ? 'Gratuit' : formatFcfa(price)}
-                    </span>
-                    {price > 0 && (
-                      <span
-                        className={`text-[13px] ml-1.5 ${
-                          tier.highlight ? 'text-slate-300' : 'text-slate-500'
-                        }`}
+                  <div className="mt-6 pb-6 border-b border-current/10 overflow-hidden">
+                    <AnimatePresence mode="wait">
+                      <motion.div
+                        key={`${tier.id}-${billing}`}
+                        initial={{ opacity: 0, y: 8 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: -8 }}
+                        transition={{ duration: 0.18 }}
+                        className="inline-flex items-baseline"
                       >
-                        / mois
-                      </span>
-                    )}
+                        <span className="font-display font-extrabold text-[30px] sm:text-[32px] tabular-nums">
+                          {price === 0 ? 'Gratuit' : formatFcfa(price)}
+                        </span>
+                        {price > 0 && (
+                          <span
+                            className={`text-[13px] ml-1.5 ${
+                              tier.highlight ? 'text-slate-300' : 'text-slate-500'
+                            }`}
+                          >
+                            / mois
+                          </span>
+                        )}
+                      </motion.div>
+                    </AnimatePresence>
                   </div>
 
                   <ul className="mt-6 space-y-3 text-[14px]">
@@ -113,8 +130,10 @@ export const TarifsPage: React.FC<TarifsPageProps> = ({ onSelectPlan }) => {
                   </ul>
                 </div>
 
-                <button
+                <motion.button
                   type="button"
+                  whileHover={{ scale: 1.02 }}
+                  whileTap={{ scale: 0.97 }}
                   onClick={() =>
                     onSelectPlan(tier.id === 'entreprise' ? 'entreprise' : 'creatif')
                   }
@@ -125,7 +144,7 @@ export const TarifsPage: React.FC<TarifsPageProps> = ({ onSelectPlan }) => {
                   }`}
                 >
                   {tier.ctaLabel}
-                </button>
+                </motion.button>
               </motion.div>
             );
           })}

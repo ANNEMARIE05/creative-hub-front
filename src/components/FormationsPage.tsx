@@ -31,10 +31,11 @@ export const FormationsPage: React.FC = () => {
             return (
               <motion.article
                 key={course.id}
-                initial={{ opacity: 0, y: 12 }}
+                initial={{ opacity: 0, y: 14 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: idx * 0.05 }}
-                className="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-[0_2px_12px_rgba(11,23,54,0.04)] flex flex-col justify-between"
+                whileHover={{ y: -4 }}
+                transition={{ type: 'spring', stiffness: 300, damping: 24, delay: idx * 0.05 }}
+                className="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-[0_2px_12px_rgba(11,23,54,0.04)] hover:shadow-[0_14px_30px_rgba(11,23,54,0.1)] transition-shadow flex flex-col justify-between"
               >
                 <div>
                   <div
@@ -85,35 +86,38 @@ export const FormationsPage: React.FC = () => {
                   </div>
                 </div>
 
-                <div className="px-6 py-4 bg-slate-50 border-t border-slate-100 flex items-center justify-between gap-4">
+                <div className="px-4 sm:px-6 py-4 bg-slate-50 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
                   <div>
                     <span className="text-[11.5px] text-slate-400 block">Accès à vie</span>
-                    <span className="font-display font-extrabold text-[19px] text-[#0B1736] tabular-nums">
+                    <span className="font-display font-extrabold text-[18px] sm:text-[19px] text-[#0B1736] tabular-nums">
                       {formatFcfa(course.priceFcfa)}
                     </span>
                   </div>
 
-                  <div className="flex items-center gap-2.5">
-                    <button
+                  <div className="flex items-center gap-2">
+                    <motion.button
                       type="button"
+                      whileTap={{ scale: 0.95 }}
                       onClick={() => setSelectedCourse(course)}
                       className="px-3.5 py-2 rounded-xl border border-slate-200 bg-white hover:border-[#1D63FF] text-[13px] font-semibold text-[#0B1736] transition-colors cursor-pointer"
                     >
                       Programme
-                    </button>
+                    </motion.button>
                     {isEnrolled ? (
                       <span className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-50 text-emerald-700 text-[13px] font-semibold">
                         <CheckCircle2 className="w-4 h-4" />
                         Inscrit
                       </span>
                     ) : (
-                      <button
+                      <motion.button
                         type="button"
+                        whileHover={{ scale: 1.03 }}
+                        whileTap={{ scale: 0.95 }}
                         onClick={() => handleEnroll(course.id)}
                         className="px-4 py-2 rounded-xl bg-[#1D63FF] hover:bg-[#1351DF] text-white text-[13px] font-semibold transition-colors cursor-pointer"
                       >
                         S&apos;inscrire
-                      </button>
+                      </motion.button>
                     )}
                   </div>
                 </div>
@@ -134,10 +138,10 @@ export const FormationsPage: React.FC = () => {
               className="absolute inset-0 bg-[#051029]/70 backdrop-blur-sm"
             />
             <motion.div
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.95 }}
-              className="relative w-full max-w-lg bg-white rounded-2xl p-6 shadow-2xl border border-slate-200"
+              initial={{ opacity: 0, scale: 0.95, y: 12 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.95, y: 12 }}
+              className="relative w-full max-w-lg max-h-[90vh] overflow-y-auto bg-white rounded-2xl p-5 sm:p-6 shadow-2xl border border-slate-200"
             >
               <div className="flex items-start justify-between gap-3 mb-4">
                 <div>

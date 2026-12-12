@@ -140,7 +140,7 @@ export const AuthPage: React.FC<AuthPageProps> = ({
       {/* ================================================================= */}
       {/* LEFT BRAND EDITORIAL PANEL (Deep Midnight Navy + Living Motion)   */}
       {/* ================================================================= */}
-      <aside className="relative lg:col-span-5 xl:col-span-5 bg-[#051029] text-white p-6 sm:p-10 xl:p-12 flex flex-col justify-between overflow-hidden">
+      <aside className="relative lg:col-span-5 xl:col-span-5 bg-[#051029] text-white p-4 sm:p-10 xl:p-12 flex flex-col justify-between overflow-hidden">
         {/* Ambient animated gradients & orbital rings */}
         <div
           aria-hidden="true"
@@ -168,7 +168,7 @@ export const AuthPage: React.FC<AuthPageProps> = ({
             onClick={onBack}
             className="cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF7A00] rounded-lg"
           >
-            <CreativHubLogo size="md" />
+            <CreativHubLogo size="responsive" />
           </button>
 
           <button

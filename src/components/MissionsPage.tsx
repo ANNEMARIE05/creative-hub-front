@@ -125,26 +125,40 @@ export const MissionsPage: React.FC<MissionsPageProps> = ({
           <button
             type="button"
             onClick={() => setSelectedCategory('all')}
-            className={`px-3.5 py-2 rounded-lg text-[13px] font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+            className={`relative px-3.5 py-2 rounded-lg text-[13px] font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
               selectedCategory === 'all'
-                ? 'bg-[#0B1736] text-white'
+                ? 'text-white'
                 : 'bg-white border border-slate-200 text-slate-600 hover:text-[#0B1736]'
             }`}
           >
-            Toutes les missions ({missions.length})
+            {selectedCategory === 'all' && (
+              <motion.span
+                layoutId="missions-cat-pill"
+                transition={{ type: 'spring', stiffness: 450, damping: 32 }}
+                className="absolute inset-0 rounded-lg bg-[#0B1736]"
+              />
+            )}
+            <span className="relative z-10">Toutes les missions ({missions.length})</span>
           </button>
           {CATEGORIES.slice(0, 6).map((cat) => (
             <button
               key={cat.id}
               type="button"
               onClick={() => setSelectedCategory(cat.id)}
-              className={`px-3.5 py-2 rounded-lg text-[13px] font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+              className={`relative px-3.5 py-2 rounded-lg text-[13px] font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                 selectedCategory === cat.id
-                  ? 'bg-[#1D63FF] text-white'
+                  ? 'text-white'
                   : 'bg-white border border-slate-200 text-slate-600 hover:text-[#0B1736]'
               }`}
             >
-              {cat.title}
+              {selectedCategory === cat.id && (
+                <motion.span
+                  layoutId="missions-cat-pill"
+                  transition={{ type: 'spring', stiffness: 450, damping: 32 }}
+                  className="absolute inset-0 rounded-lg bg-[#1D63FF]"
+                />
+              )}
+              <span className="relative z-10">{cat.title}</span>
             </button>
           ))}
         </div>
@@ -200,30 +214,32 @@ export const MissionsPage: React.FC<MissionsPageProps> = ({
                     </div>
                   </div>
 
-                  <div className="lg:w-[240px] shrink-0 flex flex-row lg:flex-col items-center lg:items-end justify-between gap-3 pt-4 lg:pt-0 border-t lg:border-t-0 border-slate-100">
+                  <div className="lg:w-[240px] shrink-0 flex flex-col sm:flex-row lg:flex-col items-stretch sm:items-center lg:items-end justify-between gap-3 pt-4 lg:pt-0 border-t lg:border-t-0 border-slate-100">
                     <div className="lg:text-right">
                       <div className="text-[11.5px] text-slate-400">Budget indicatif</div>
-                      <div className="font-display font-extrabold text-[17px] text-[#0B1736] tabular-nums whitespace-nowrap">
+                      <div className="font-display font-extrabold text-[16px] sm:text-[17px] text-[#0B1736] tabular-nums">
                         {formatFcfa(mission.budgetMin)} – {formatFcfa(mission.budgetMax)}
                       </div>
                     </div>
 
                     {isApplied ? (
-                      <div className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-emerald-50 text-emerald-700 text-[13.5px] font-semibold">
-                        <CheckCircle2 className="w-4 h-4" />
+                      <div className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-emerald-50 text-emerald-700 text-[13.5px] font-semibold">
+                        <CheckCircle2 className="w-4 h-4 shrink-0" />
                         <span>Candidature envoyée</span>
                       </div>
                     ) : (
-                      <button
+                      <motion.button
                         type="button"
+                        whileHover={{ scale: 1.02 }}
+                        whileTap={{ scale: 0.96 }}
                         onClick={() => {
                           setApplyingMission(mission);
                           setProposedRate(String(mission.budgetMin));
                         }}
-                        className="px-5 py-2.5 rounded-xl bg-[#1D63FF] hover:bg-[#1351DF] text-white text-[13.5px] font-semibold transition-colors whitespace-nowrap cursor-pointer"
+                        className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-[#1D63FF] hover:bg-[#1351DF] text-white text-[13.5px] font-semibold transition-colors whitespace-nowrap cursor-pointer"
                       >
                         Postuler à la mission
-                      </button>
+                      </motion.button>
                     )}
                   </div>
                 </div>
@@ -245,10 +261,10 @@ export const MissionsPage: React.FC<MissionsPageProps> = ({
               className="absolute inset-0 bg-[#051029]/70 backdrop-blur-sm"
             />
             <motion.div
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.95 }}
-              className="relative w-full max-w-lg bg-white rounded-2xl p-6 shadow-2xl border border-slate-200"
+              initial={{ opacity: 0, scale: 0.95, y: 12 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.95, y: 12 }}
+              className="relative w-full max-w-lg max-h-[90vh] overflow-y-auto bg-white rounded-2xl p-5 sm:p-6 shadow-2xl border border-slate-200"
             >
               <div className="flex items-start justify-between gap-3 mb-4">
                 <div>
@@ -319,10 +335,10 @@ export const MissionsPage: React.FC<MissionsPageProps> = ({
               className="absolute inset-0 bg-[#051029]/70 backdrop-blur-sm"
             />
             <motion.div
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.95 }}
-              className="relative w-full max-w-lg bg-white rounded-2xl p-6 shadow-2xl border border-slate-200"
+              initial={{ opacity: 0, scale: 0.95, y: 12 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.95, y: 12 }}
+              className="relative w-full max-w-lg max-h-[90vh] overflow-y-auto bg-white rounded-2xl p-5 sm:p-6 shadow-2xl border border-slate-200"
             >
               <div className="flex items-center justify-between mb-4">
                 <h3 className="font-display font-bold text-[19px] text-[#0B1736]">

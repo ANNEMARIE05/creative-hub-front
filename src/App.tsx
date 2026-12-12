@@ -1,5 +1,6 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
+import { ArrowUp, CheckCircle2, Heart } from 'lucide-react';
 import {
   AppRoute,
   CountryCode,
@@ -53,6 +54,26 @@ export default function App() {
   const [authRole, setAuthRole] = useState<'creatif' | 'entreprise'>('creatif');
   const [user, setUser] = useState<DemoUser | null>(null);
 
+  // Interactive global toast & scroll-to-top visibility
+  const [toast, setToast] = useState<{ id: number; message: string; kind: 'success' | 'heart' } | null>(null);
+  const [showScrollTop, setShowScrollTop] = useState(false);
+  const toastTimerRef = useRef<number | null>(null);
+
+  const showToast = (message: string, kind: 'success' | 'heart' = 'success') => {
+    if (toastTimerRef.current) window.clearTimeout(toastTimerRef.current);
+    setToast({ id: Date.now(), message, kind });
+    toastTimerRef.current = window.setTimeout(() => setToast(null), 2600);
+  };
+
+  useEffect(() => {
+    const onScroll = () => setShowScrollTop(window.scrollY > 420);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      if (toastTimerRef.current) window.clearTimeout(toastTimerRef.current);
+    };
+  }, []);
+
   useEffect(() => {
     document.documentElement.classList.remove('dark');
   }, []);
@@ -102,15 +123,26 @@ export default function App() {
   };
 
   const handleToggleFavorite = (id: string) => {
+    const talent = TALENTS.find((t) => t.id === id);
+    const exists = favorites.includes(id);
     setFavorites((prev) =>
-      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
+      exists ? prev.filter((item) => item !== id) : [...prev, id]
     );
+    if (talent) {
+      showToast(
+        exists
+          ? `${talent.name} retiré des favoris`
+          : `${talent.name} ajouté aux favoris`,
+        'heart'
+      );
+    }
   };
 
   const handleApplyMission = (missionId: string) => {
     setAppliedMissionIds((prev) =>
       prev.includes(missionId) ? prev : [...prev, missionId]
     );
+    showToast('Candidature envoyée avec succès !', 'success');
   };
 
   const handleOpenAuth = (
@@ -134,12 +166,14 @@ export default function App() {
         : previousRoute;
     setRoute(returnTarget);
     window.scrollTo({ top: 0, behavior: 'smooth' });
+    showToast(`Bienvenue, ${demoUser.name} !`, 'success');
   };
 
   const handleLogout = () => {
     setUser(null);
     setRoute('accueil');
     window.scrollTo({ top: 0, behavior: 'smooth' });
+    showToast('Vous êtes déconnecté.', 'success');
   };
 
   // Dedicated full-screen Connexion / Inscription page
@@ -255,6 +289,48 @@ export default function App() {
         }}
         onOpenAuth={handleOpenAuth}
       />
+
+      {/* Floating Scroll-to-Top Button (positioned above mobile bottom nav) */}
+      <AnimatePresence>
+        {showScrollTop && (
+          <motion.button
+            type="button"
+            initial={{ opacity: 0, scale: 0.75, y: 12 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.75, y: 12 }}
+            whileHover={{ scale: 1.08 }}
+            whileTap={{ scale: 0.92 }}
+            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+            aria-label="Revenir en haut de la page"
+            className="fixed bottom-20 right-4 lg:bottom-6 lg:right-6 z-30 w-11 h-11 rounded-full bg-[#051029]/90 hover:bg-[#1D63FF] text-white border border-white/15 shadow-[0_10px_26px_rgba(5,16,41,0.32)] backdrop-blur-md flex items-center justify-center transition-colors cursor-pointer"
+          >
+            <ArrowUp className="w-5 h-5" />
+          </motion.button>
+        )}
+      </AnimatePresence>
+
+      {/* Animated Global Toast Notification */}
+      <AnimatePresence>
+        {toast && (
+          <motion.div
+            key={toast.id}
+            initial={{ opacity: 0, y: 20, scale: 0.94 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 12, scale: 0.94 }}
+            transition={{ type: 'spring', stiffness: 420, damping: 28 }}
+            role="status"
+            aria-live="polite"
+            className="fixed bottom-20 left-1/2 -translate-x-1/2 lg:bottom-6 z-50 max-w-[90vw] px-4 py-2.5 rounded-full bg-[#051029]/95 text-white border border-white/15 shadow-[0_14px_34px_rgba(5,16,41,0.35)] backdrop-blur-md flex items-center gap-2.5 text-[13px] font-medium whitespace-nowrap"
+          >
+            {toast.kind === 'heart' ? (
+              <Heart className="w-4 h-4 text-rose-400 fill-rose-400 shrink-0" />
+            ) : (
+              <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+            )}
+            <span className="truncate">{toast.message}</span>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }
