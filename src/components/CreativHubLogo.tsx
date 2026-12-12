@@ -1,7 +1,7 @@
-import React from 'react';
+import React, { useId } from 'react';
 
 interface CreativHubLogoProps {
-  size?: 'sm' | 'md' | 'lg';
+  size?: 'sm' | 'md' | 'lg' | 'responsive';
   showSubtext?: boolean;
   className?: string;
 }
@@ -11,19 +11,37 @@ export const CreativHubLogo: React.FC<CreativHubLogoProps> = ({
   showSubtext = true,
   className = '',
 }) => {
+  const uid = useId();
+  const blueGradId = `chBlueGrad-${uid}`;
+  const orangeGradId = `chOrangeGrad-${uid}`;
+
   const iconDimensions =
-    size === 'sm' ? 'w-9 h-8' : size === 'lg' ? 'w-14 h-12' : 'w-11 h-9';
+    size === 'sm'
+      ? 'w-9 h-8'
+      : size === 'lg'
+        ? 'w-14 h-12'
+        : size === 'responsive'
+          ? 'w-8 h-7 sm:w-11 sm:h-9'
+          : 'w-11 h-9';
   const titleSize =
     size === 'sm'
       ? 'text-[17px]'
       : size === 'lg'
         ? 'text-[26px]'
-        : 'text-[20px]';
+        : size === 'responsive'
+          ? 'text-[16px] sm:text-[20px]'
+          : 'text-[20px]';
   const africaSize =
-    size === 'sm' ? 'text-[7px]' : size === 'lg' ? 'text-[10px]' : 'text-[8px]';
+    size === 'sm'
+      ? 'text-[7px]'
+      : size === 'lg'
+        ? 'text-[10px]'
+        : size === 'responsive'
+          ? 'text-[6.5px] sm:text-[8px]'
+          : 'text-[8px]';
 
   return (
-    <div className={`inline-flex items-center gap-2.5 select-none shrink-0 ${className}`}>
+    <div className={`inline-flex items-center gap-2 sm:gap-2.5 select-none shrink-0 ${className}`}>
       {/* Exact vector recreation of the CreativHub CH + connected network emblem */}
       <svg
         viewBox="0 0 118 96"
@@ -33,12 +51,12 @@ export const CreativHubLogo: React.FC<CreativHubLogoProps> = ({
         aria-hidden="true"
       >
         <defs>
-          <linearGradient id="chBlueGrad" x1="8" y1="10" x2="62" y2="86" gradientUnits="userSpaceOnUse">
+          <linearGradient id={blueGradId} x1="8" y1="10" x2="62" y2="86" gradientUnits="userSpaceOnUse">
             <stop offset="0%" stopColor="#1D82FF" />
             <stop offset="55%" stopColor="#0E4BFF" />
             <stop offset="100%" stopColor="#0824C8" />
           </linearGradient>
-          <linearGradient id="chOrangeGrad" x1="34" y1="12" x2="78" y2="84" gradientUnits="userSpaceOnUse">
+          <linearGradient id={orangeGradId} x1="34" y1="12" x2="78" y2="84" gradientUnits="userSpaceOnUse">
             <stop offset="0%" stopColor="#FF9618" />
             <stop offset="55%" stopColor="#FF7700" />
             <stop offset="100%" stopColor="#F25C00" />
@@ -48,7 +66,7 @@ export const CreativHubLogo: React.FC<CreativHubLogoProps> = ({
         {/* Blue glossy C arc */}
         <path
           d="M62 12H38C20.5 12 8 27.2 8 48C8 68.8 20.5 84 38 84H62L52.5 68.5H39C29.5 68.5 23.5 60 23.5 48C23.5 36 29.5 27.5 39 27.5H52.5L62 12Z"
-          fill="url(#chBlueGrad)"
+          fill={`url(#${blueGradId})`}
         />
         {/* Subtle top highlight on C */}
         <path
@@ -60,7 +78,7 @@ export const CreativHubLogo: React.FC<CreativHubLogoProps> = ({
         {/* Orange H */}
         <path
           d="M36 33H49.5V43.5H63.5V19.5L73.5 12H78V84H73.5L63.5 76.5V56.5H49.5V65H36V33Z"
-          fill="url(#chOrangeGrad)"
+          fill={`url(#${orangeGradId})`}
         />
 
         {/* Right orbital network arc */}
